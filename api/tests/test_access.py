@@ -44,6 +44,7 @@ def test_anonymous_is_rejected(method, path):
         ("donor", "get", "/api/requests"),
         ("donor", "post", "/api/offers/1/review"),
         ("coordinator", "post", "/api/offers/1/review"),
+        ("reviewer", "post", "/api/allocations"),
     ],
 )
 def test_wrong_role_is_rejected(sign_in_as, role, method, path):
