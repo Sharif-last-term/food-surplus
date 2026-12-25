@@ -1,0 +1,24 @@
+#!/bin/sh
+# Run once in every clone.
+set -eu
+cd "$(dirname "$0")/.."
+
+missing=0
+for tool in git node npm uv curl; do
+    command -v "$tool" >/dev/null || {
+        echo "Missing: $tool" >&2
+        missing=1
+    }
+done
+[ "$missing" = 0 ] || exit 1
+node -e 'process.exit(process.versions.node.split(".")[0] >= 24 ? 0 : 1)' || {
+    echo "Node.js 24 or newer is required." >&2
+    exit 1
+}
+command -v docker >/dev/null || echo "No Docker: run PostgreSQL 15 yourself and set DATABASE_URL and TEST_DATABASE_URL."
+command -v gh >/dev/null || echo "Install the GitHub CLI (gh) to open and review pull requests."
+
+git config core.hooksPath .githooks
+uv sync --directory api --locked
+npm ci --prefix web --no-audit --no-fund
+echo "Ready. Run ./scripts/check, then ./scripts/dev."

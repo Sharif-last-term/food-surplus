@@ -1,0 +1,15 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")/.."
+./scripts/check
+if find web/out -name '.agent' -o -name '.agents' -o -name 'AGENTS.md' -o -name '.codex' -o -type l | grep -q .; then
+    echo "Private files or symbolic links found in the web export. Check the build inputs." >&2
+    exit 1
+fi
+mkdir -p dist
+# Ship only runtime files from the tested build.
+export COPYFILE_DISABLE=1
+tar -czf dist/surplus.tar.gz.tmp --exclude __pycache__ api/app api/pyproject.toml api/uv.lock \
+  api/migrations/*.sql web/out scripts/start scripts/smoke
+mv dist/surplus.tar.gz.tmp dist/surplus.tar.gz
+echo "Ready to deploy: dist/surplus.tar.gz"
