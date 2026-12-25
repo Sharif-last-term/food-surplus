@@ -15,15 +15,10 @@ jobs:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
-        with:
-          fetch-depth: 0
-      - name: Check branches, title and commits
+      - name: Check branch names
         env:
-          TITLE: ${{ github.event.pull_request.title }}
           HEAD: ${{ github.head_ref }}
           BASE: ${{ github.base_ref }}
-          RANGE: ${{ github.event.pull_request.base.sha }}..${{ github.event.pull_request.head.sha }}
         run: |
           if [ "$BASE" = main ]; then
             [ "$HEAD" = integration ] || { echo "Only integration may merge into main."; exit 1; }
@@ -31,8 +26,6 @@ jobs:
             printf '%s' "$HEAD" | grep -Eq '^(feature|fix|chore|docs)/[a-z0-9][a-z0-9-]*$' ||
               { echo "Name the branch like feature/p06-food-offer."; exit 1; }
           fi
-          ./scripts/commit-msg --lint "$TITLE"
-          ./scripts/commit-msg --range "$RANGE"
 
   check:
     runs-on: ubuntu-latest

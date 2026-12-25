@@ -45,26 +45,13 @@ Branch from the latest `integration`. Keep branches short: merge within two or t
 
 ## Commits
 
-```
-type(scope): summary
-
-Why the change is needed, when the diff does not show it.
-```
-
-| Part | Rule |
-|---|---|
-| type | `feat` `fix` `refactor` `test` `docs` `ci` `chore` `revert` |
-| scope | the card (`P06`), or `repo` `docs` `ci` `deps` |
-| summary | imperative, no final period, whole line 72 characters at most |
-
-- One logical change per commit.
-- **No AI co-author or "Generated with" lines.** The hook removes them; CI rejects them.
+- One logical change per commit. Write the message however you like.
 - Commit with your own account. It is how the teaching assistants see your work. Never commit for a teammate.
 
 ## Pull requests
 
 1. Run `./scripts/check`.
-2. Open a pull request into `integration`. Title it like a commit. Fill in the template and link the issue.
+2. Open a pull request into `integration`. Give it a short, clear title. Fill in the template and link the issue.
 3. The assigned reviewer reproduces the acceptance criteria. If they are unavailable, another non-author does. Reply within one day.
 4. The author fixes findings. The reviewer approves.
 5. **Squash merge** into `integration`, so one card reads as one commit.

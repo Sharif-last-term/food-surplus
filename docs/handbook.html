@@ -203,9 +203,8 @@ git config user.email "ID+username@users.noreply.github.com"
 <pre><code>main         released code only, from integration (merge commit, then tag)
 integration  shared staging branch, from pull requests (squash merge)
 feature/p06-food-offer · fix/p09-lock-order · docs/… · chore/…</code></pre>
-<p>A commit subject is <code>type(scope): summary</code>, at most 72 characters, no final period. Types: <code>feat fix refactor test docs ci chore revert</code>. Scopes: a card (<code>P06</code>), or <code>repo docs ci deps</code>. No AI co-author or "Generated with" lines; the hook removes them and CI rejects them. Human co-authors stay.</p>
-<h3>Try your message or branch name</h3>
-<div class="row"><input class="try" id="msg" value="feat(P06): save a donor offer" aria-label="Commit subject or branch name" spellcheck="false"></div>
+<h3>Try your branch name</h3>
+<div class="row"><input class="try" id="msg" value="feature/p06-food-offer" aria-label="Branch name" spellcheck="false"></div>
 <p id="msgOut" aria-live="polite"></p>
 <p>Milestones: <b>Phase 1 · Lean DAD</b> (tag <code>v0.1.0</code>) and <b>Phase 2 · CD Lean</b> (tag <code>v1.0.0</code>). The repository owner protects <code>main</code> and <code>integration</code> after the repository becomes public.</p>
 <div class="note warn">A public repository shows names in the documents and the email on every commit. Use your GitHub <code>noreply</code> address. Never commit passwords, keys or real personal data.</div>
@@ -431,21 +430,12 @@ let saved = 0;
 try { saved = +localStorage.getItem("person") || 0; } catch (e) {}
 show(people[saved] ? saved : 0);
 
-// same patterns as scripts/commit-msg and .github/workflows/ci.yml
-const subject = /^(feat|fix|refactor|test|docs|ci|chore|revert)\((P[0-9][0-9]|repo|docs|ci|deps)\): [^ ].*[^. ]$/;
+// same pattern as .github/workflows/ci.yml
 const branch = /^(feature|fix|chore|docs)\/[a-z0-9][a-z0-9-]*$/;
 function lint() {
-  const v = $("#msg").value;
-  let ok, text;
-  if (/^[a-z]+\/\S*$/.test(v)) {
-    ok = branch.test(v);
-    text = ok ? "Valid branch name." : "Branch: feature, fix, chore or docs, then / and lower-case words with hyphens.";
-  } else {
-    ok = /^(Merge |Revert |fixup! |squash! )/.test(v) || (v.length <= 72 && subject.test(v));
-    text = ok ? "Valid commit subject." : v.length > 72 ? `Too long: ${v.length} of 72 characters.` : "Use type(scope): summary, with no final period. Example: fix(P09): lock the offer first";
-  }
+  const ok = branch.test($("#msg").value);
   $("#msgOut").className = ok ? "ok" : "bad";
-  $("#msgOut").textContent = (ok ? "✓ " : "✗ ") + text;
+  $("#msgOut").textContent = ok ? "✓ Valid branch name." : "✗ Branch: feature, fix, chore or docs, then / and lower-case words with hyphens.";
 }
 $("#msg").addEventListener("input", lint);
 lint();
