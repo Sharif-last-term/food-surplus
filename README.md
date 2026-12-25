@@ -1,0 +1,33 @@
+# Surplus Food Coordination
+
+A five-person course project connecting food donors, recipient institutions, food reviewers and coordinators. The website is in Persian.
+
+Today the app checks web → FastAPI → PostgreSQL and has a scaffolded page and API for each feature. Cards P05–P09 fill them in.
+
+## First run
+
+You need Git, Node.js 24, [uv](https://docs.astral.sh/uv/) (it installs Python 3.13), curl, Docker and the [GitHub CLI](https://cli.github.com/). Use macOS, Linux or WSL.
+
+```sh
+git clone https://github.com/Sharif-last-term/food-surplus.git
+cd food-surplus
+./scripts/setup
+./scripts/check
+./scripts/dev
+```
+
+Open http://127.0.0.1:8000 and expect **All services connected**. The API reference is at `/docs`.
+
+Without Docker, run PostgreSQL 15 yourself, create two databases and set `DATABASE_URL` and `TEST_DATABASE_URL`.
+
+## Where things are
+
+| Need | Read |
+|---|---|
+| Start here: phases, roles and daily work (open in a browser) | [docs/handbook.html](docs/handbook.html) |
+| Team process: tasks, branches, commits, reviews | [CONTRIBUTING.md](CONTRIBUTING.md) |
+| Phase 1 plan, board and deliverables | [docs/](docs/README.md) |
+| Code structure and where to put things | [docs/architecture/overview.md](docs/architecture/overview.md) |
+| API and data contracts | [docs/architecture/contracts.md](docs/architecture/contracts.md) |
+| Decisions | [docs/adr/](docs/adr/) |
+| Deployment | [docs/operations/ci-cd.md](docs/operations/ci-cd.md) |

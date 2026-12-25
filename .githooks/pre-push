@@ -1,0 +1,13 @@
+#!/bin/sh
+# Shared branches change through pull requests. Creating them on a new remote is allowed.
+zero=0000000000000000000000000000000000000000
+while read -r _ _ ref old; do
+    case $ref in
+    refs/heads/main | refs/heads/integration)
+        if [ "$old" != "$zero" ]; then
+            echo "Open a pull request. Direct pushes to ${ref#refs/heads/} are not allowed." >&2
+            exit 1
+        fi
+        ;;
+    esac
+done

@@ -1,0 +1,36 @@
+#!/bin/sh
+# Self-check for scripts/commit-msg and the git hooks' secret filter.
+set -eu
+cd "$(dirname "$0")/.."
+
+fail() {
+    echo "FAIL: $1" >&2
+    exit 1
+}
+
+for good in "feat(P06): save a donor offer" "chore(repo): add project foundation" "Merge branch 'integration'"; do
+    ./scripts/commit-msg --lint "$good" || fail "rejected: $good"
+done
+for bad in "update stuff" "feat: no scope" "feat(P6): short card id" "fix(P09): ends with a period." \
+    "docs(docs): $(printf 'x%.0s' $(seq 1 70))"; do
+    ! ./scripts/commit-msg --lint "$bad" 2>/dev/null || fail "accepted: $bad"
+done
+
+message=$(mktemp)
+trap 'rm -f "$message"' EXIT
+cat >"$message" <<'EOF'
+feat(P09): lock the offer before the request
+
+Keep this body line.
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
+Co-Authored-By: Claude <noreply@anthropic.com>
+Co-authored-by: Codex <noreply@openai.com>
+Co-authored-by: A Teammate <teammate@example.com>
+EOF
+./scripts/commit-msg "$message" || fail "rejected a valid message file"
+! grep -Eq 'anthropic|openai|Claude' "$message" || fail "AI attribution left in message"
+grep -q 'Keep this body line.' "$message" || fail "body removed"
+grep -q 'teammate@example.com' "$message" || fail "human co-author removed"
+
+echo "Commit rules OK"

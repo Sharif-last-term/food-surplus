@@ -1,0 +1,18 @@
+node_modules/
+.next/
+out/
+dist/
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.tsbuildinfo
+
+# secrets and machine-local files
+.env
+.env.*
+!.env.example
+.DS_Store
+
+# course brief: the teaching assistants own it, so it stays out of a public repository
+ASDCourseProject-*.pdf

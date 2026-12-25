@@ -1,0 +1,8 @@
+#!/bin/sh
+# Stop secret files from entering history.
+secrets=$(git diff --cached --name-only --diff-filter=AMR |
+    grep -E '(^|/)\.env($|\.)|\.(pem|key)$|(^|/)id_(rsa|ed25519)$' |
+    grep -v '\.env\.example$')
+[ -z "$secrets" ] && exit 0
+printf 'Refusing to commit secret files:\n%s\n' "$secrets" >&2
+exit 1

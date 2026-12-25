@@ -1,0 +1,46 @@
+#!/bin/sh
+# One source for the commit rules in CONTRIBUTING.md, used by the git hook and CI.
+#   scripts/commit-msg FILE            remove AI attribution from a message file, then check it
+#   scripts/commit-msg --lint TEXT     check one subject line (PR title)
+#   scripts/commit-msg --range A..B    check every commit in a range
+set -eu
+
+pattern='^(feat|fix|refactor|test|docs|ci|chore|revert)\((P[0-9][0-9]|repo|docs|ci|deps)\): [^ ].*[^. ]$'
+ai='^(co-authored-by:.*(@anthropic\.com|@openai\.com|cursoragent@cursor\.com|copilot@users\.noreply\.github\.com)|[^a-z]*generated with \[(claude code|codex)\]|claude-session:)'
+
+lint() {
+    case $1 in "Merge "* | "Revert "* | "fixup! "* | "squash! "*) return 0 ;; esac
+    if [ "${#1}" -le 72 ] && printf '%s\n' "$1" | grep -Eq "$pattern"; then
+        return 0
+    fi
+    cat >&2 <<EOF
+Bad subject: $1
+Use:     type(scope): summary      (72 characters at most, no final period)
+Types:   feat fix refactor test docs ci chore revert
+Scopes:  P01-P99 (card), repo, docs, ci, deps
+Example: feat(P06): save a donor offer
+EOF
+    return 1
+}
+
+case ${1:-} in
+--lint)
+    lint "$2"
+    ;;
+--range)
+    status=0
+    for commit in $(git rev-list "$2"); do
+        lint "$(git log -1 --format=%s "$commit")" || status=1
+        if git log -1 --format=%B "$commit" | grep -Eiq "$ai"; then
+            echo "AI attribution in commit $commit. Reword it: git rebase -i" >&2
+            status=1
+        fi
+    done
+    exit $status
+    ;;
+*)
+    clean=$(grep -Eiv "$ai" "$1" || true)
+    printf '%s\n' "$clean" >"$1"
+    lint "$(sed -n -e '/^#/d' -e '/[^[:space:]]/{p;q;}' "$1")"
+    ;;
+esac
