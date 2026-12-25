@@ -1,0 +1,22 @@
+[project]
+name = "surplus-food-api"
+version = "0.1.0"
+requires-python = ">=3.13,<3.14"
+dependencies = ["fastapi>=0.121,<1", "psycopg[binary]>=3.2,<4", "uvicorn>=0.35,<1"]
+
+[dependency-groups]
+dev = [
+    "httpx2>=2.18.1",
+    "pytest>=8,<10",
+    "ruff>=0.17.8",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 110
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
