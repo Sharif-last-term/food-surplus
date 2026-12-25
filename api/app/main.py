@@ -8,12 +8,13 @@ from fastapi.staticfiles import StaticFiles
 from app.database import connect
 from app.errors import AppError
 from app.features.accounts.routes import router as accounts
+from app.features.allocations.routes import router as allocations
 from app.features.requests.routes import router as requests
 from app.features.reviews.routes import router as reviews
 
 app = FastAPI(title="Surplus Food Coordination")
 
-for router in (accounts, requests, reviews):
+for router in (accounts, requests, reviews, allocations):
     app.include_router(router, prefix="/api")
 
 
