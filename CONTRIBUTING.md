@@ -53,7 +53,7 @@ Branch from the latest `integration`. Keep branches short: merge within two or t
 1. Run `./scripts/check`.
 2. Open a pull request into `integration`. Give it a short, clear title. Fill in the template and link the issue.
 3. The assigned reviewer reproduces the acceptance criteria. If they are unavailable, another non-author does. Reply within one day.
-4. The author fixes findings. The reviewer approves.
+4. The author fixes findings. The reviewer approves. GitHub also lets you merge your own pull request once `check` passes, but a teammate's review is strongly recommended.
 5. **Squash merge** into `integration`, so one card reads as one commit.
 6. Release: a pull request from `integration` to `main`, merged with a **merge commit**, then tag it.
 
@@ -82,7 +82,7 @@ Set once by the repository owner, after the repository is public:
 | Setting | Value |
 |---|---|
 | Default branch | `integration` |
-| Protect `main` and `integration` | Require a pull request, one approval and the `check` status check. Block force pushes and deletion |
+| Protect `main` and `integration` | Require a pull request and the `check` status check. Approval is recommended, not required. Block force pushes and deletion |
 | Merge methods | Allow squash and merge commits. Disable rebase merging |
 | Squash commit message | Pull request title |
 | Access | All five members with write access; teaching assistants with read access or higher |

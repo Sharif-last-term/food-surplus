@@ -8,23 +8,23 @@ For P03, build the web client, apply migrations to an isolated test database and
 
 ## Hosted workflow
 
-The [CI workflow](../../.github/workflows/ci.yml) runs these checks with an isolated PostgreSQL service and uploads the release archive only after a successful job. Its `conventions` job checks branch names, commit messages and the release source branch. It has not run on GitHub yet, and no staging host or deployment job exists. P04 adds them. Check that the team and TAs can reach the host and that GitHub can deploy to it. Prefer a domestic provider where practical.
+The [CI workflow](../../.github/workflows/ci.yml) runs these checks with an isolated PostgreSQL service and uploads the release archive only after a successful job. It has not run on GitHub yet, and no staging host or deployment job exists. P04 adds them. Check that the team and TAs can reach the host and that GitHub can deploy to it. Prefer a domestic provider where practical.
 
-Squash merge feature pull requests into `integration`. Merge the release pull request into `main` with a merge commit. Commit and pull request rules are in [CONTRIBUTING](../../CONTRIBUTING.md).
+Squash merge feature pull requests into `integration`. Merge the release pull request into `main` with a merge commit. Pull request rules are in [CONTRIBUTING](../../CONTRIBUTING.md).
 
 ### Branch and release rules
 
 These rules and the table below are the target. Today the workflow only checks the change and uploads the archive. P04 adds the checksum, the staging deployment and the hosted smoke test. Production promotion comes with the first release.
 
-1. Start every feature from the latest `integration` commit on a new branch such as `feature/p06-food-offer`. Target `integration` in the feature PR and require peer review and passing checks before merge.
+1. Start every feature from the latest `integration` commit on a new branch such as `feature/p06-food-offer`. Target `integration` in the feature PR and require passing checks before merge. Ask for a peer review.
 2. Use `integration` as the shared merge branch and staging deployment source. The team and TAs verify features in staging.
-3. Protect `main` in GitHub. Block direct pushes, force pushes and deletion. Require a release PR from `integration`, one peer approval and passing required checks. Include a required status check for the PR source branch. Deploy production only from `main`.
+3. Protect `main` in GitHub. Block direct pushes, force pushes and deletion. Require a release PR from `integration`, passing required checks and, when possible, a peer review. Deploy production only from `main`.
 4. Link evidence for the verified staging commit in the `integration` → `main` release PR. If `integration` advances before merge, verify the new commit before release.
 
 | Trigger | Action and pass condition | Owner |
 |---|---|---|
 | Pull request opened or updated | Migrate an empty test PostgreSQL database and run FastAPI tests. Pass the web format check, type check and build. The web client has no automated tests yet. | Mohammad Ali and author |
-| Before merge | Reviewer checks acceptance criteria. Failed checks or missing approval block the merge. | Card reviewer |
+| Before merge | Reviewer checks acceptance criteria. Failed checks block the merge. Review is recommended, not enforced. | Card reviewer |
 | Merge to `integration` | Package the tested build. Record the commit and artifact checksum. Deploy that build to staging and run the smoke test. | Artin with Mohammad Ali |
 | Release PR merged to `main` | Record the release commit. Verify the approved staging artifact and promote it to production. Run the smoke test again. | Artin with Mohammad Ali |
 | After deployment | Check the public web page, API response and server-side database connectivity. As features become available, run the main workflow with test accounts. | Artin and card owner |
@@ -39,7 +39,7 @@ For a failed pre-merge check, the author fixes the problem and reruns the check.
 ## Evidence needed
 
 - [ ] P03 — A failed local release check and its passing rerun
-- [ ] P04 — TA access, protected main, source branch check, hosted CI failure and recovery, automated deployment run, revision and public URL accessible to TAs
+- [ ] P04 — TA access, protected main, hosted CI failure and recovery, automated deployment run, revision and public URL accessible to TAs
 - [ ] P11 — A1–A5 results for an identified revision and links to any fixes
 - [ ] P12 — Several deployments across the phase linked to their issues and reviewers
 
