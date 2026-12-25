@@ -8,7 +8,6 @@
 | [operations/](operations/) | [CI/CD](operations/ci-cd.md) |
 | [adr/](adr/) | Decision records |
 
-The [team handbook](handbook.html) explains both phases and every role; open it in a browser.
 
 ## Phase 1 plan
 

@@ -24,7 +24,6 @@ Without Docker, run PostgreSQL 15 yourself, create two databases and set `DATABA
 
 | Need | Read |
 |---|---|
-| Start here: phases, roles and daily work (open in a browser) | [docs/handbook.html](docs/handbook.html) |
 | Team process: tasks, branches, commits, reviews | [CONTRIBUTING.md](CONTRIBUTING.md) |
 | Phase 1 plan, board and deliverables | [docs/](docs/README.md) |
 | Code structure and where to put things | [docs/architecture/overview.md](docs/architecture/overview.md) |
