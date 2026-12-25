@@ -430,7 +430,6 @@ let saved = 0;
 try { saved = +localStorage.getItem("person") || 0; } catch (e) {}
 show(people[saved] ? saved : 0);
 
-// same pattern as .github/workflows/ci.yml
 const branch = /^(feature|fix|chore|docs)\/[a-z0-9][a-z0-9-]*$/;
 function lint() {
   const ok = branch.test($("#msg").value);

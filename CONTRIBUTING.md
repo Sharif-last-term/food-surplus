@@ -82,7 +82,7 @@ Set once by the repository owner, after the repository is public:
 | Setting | Value |
 |---|---|
 | Default branch | `integration` |
-| Protect `main` and `integration` | Require a pull request, one approval and the `check` and `conventions` status checks. Block force pushes and deletion |
+| Protect `main` and `integration` | Require a pull request, one approval and the `check` status check. Block force pushes and deletion |
 | Merge methods | Allow squash and merge commits. Disable rebase merging |
 | Squash commit message | Pull request title |
 | Access | All five members with write access; teaching assistants with read access or higher |

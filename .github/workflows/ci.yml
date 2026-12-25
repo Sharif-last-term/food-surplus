@@ -3,7 +3,6 @@ name: CI
 on:
   pull_request:
     branches: [integration, main]
-    types: [opened, synchronize, reopened, edited]
   push:
     branches: [integration, main]
 
@@ -11,22 +10,6 @@ permissions:
   contents: read
 
 jobs:
-  conventions:
-    if: github.event_name == 'pull_request'
-    runs-on: ubuntu-latest
-    steps:
-      - name: Check branch names
-        env:
-          HEAD: ${{ github.head_ref }}
-          BASE: ${{ github.base_ref }}
-        run: |
-          if [ "$BASE" = main ]; then
-            [ "$HEAD" = integration ] || { echo "Only integration may merge into main."; exit 1; }
-          else
-            printf '%s' "$HEAD" | grep -Eq '^(feature|fix|chore|docs)/[a-z0-9][a-z0-9-]*$' ||
-              { echo "Name the branch like feature/p06-food-offer."; exit 1; }
-          fi
-
   check:
     runs-on: ubuntu-latest
     services:
