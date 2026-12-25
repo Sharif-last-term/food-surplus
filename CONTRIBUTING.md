@@ -10,7 +10,7 @@ One page for all five members. Change it through a pull request that the Team Le
 | Product Owner (PO) | Alireza Vesali | Priority, requirements, acceptance, questions to the teaching assistants |
 | Architecture Owner (AO) | Mohammad Ali Mirzayi | Contracts, data model, dependencies, technical decisions |
 | Team Member | Seyed Mohammad Mahdi Hosseini | Concurrency tests |
-| Team Member | Artin Borghi | Staging deployment, end-to-end tests |
+| Team Member | Artin Barghi | Staging deployment, end-to-end tests |
 
 Everyone, including the three leads, delivers a feature slice and reviews others. Slices and reviewer pairs are in [team and roles](docs/process/team.md).
 
