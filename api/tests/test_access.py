@@ -5,8 +5,8 @@ from app.database import connect
 from app.errors import Conflict
 from app.features.accounts.access import current_account
 from app.features.accounts.models import Account
-from app.features.allocations import service
-from app.features.allocations.models import Allocation
+from app.features.requests import service
+from app.features.requests.models import FoodRequest
 from app.main import app
 
 client = TestClient(app)
@@ -14,7 +14,12 @@ PUBLIC = {("get", "/api/health"), ("post", "/api/sessions")}
 PROTECTED = sorted(
     {(method, path) for path, operations in app.openapi()["paths"].items() for method in operations} - PUBLIC
 )
-ALLOCATION = {"offer_id": 1, "request_id": 1, "portions": 1}
+FOOD_REQUEST = {
+    "food_type": "rice",
+    "portions": 1,
+    "receive_from": "2027-01-01T10:00:00Z",
+    "receive_until": "2027-01-01T11:00:00Z",
+}
 
 
 @pytest.fixture
@@ -35,13 +40,10 @@ def test_anonymous_is_rejected(method, path):
 @pytest.mark.parametrize(
     ("role", "method", "path"),
     [
-        ("institution", "post", "/api/offers"),
-        ("institution", "get", "/api/offers"),
         ("donor", "post", "/api/requests"),
         ("donor", "get", "/api/requests"),
         ("donor", "post", "/api/offers/1/review"),
         ("coordinator", "post", "/api/offers/1/review"),
-        ("reviewer", "post", "/api/allocations"),
     ],
 )
 def test_wrong_role_is_rejected(sign_in_as, role, method, path):
@@ -57,7 +59,7 @@ def test_rejection_needs_a_reason(sign_in_as):
 
 @pytest.fixture
 def probe():
-    """Count and remove rows written by the fake allocation service."""
+    """Count and remove rows written by the fake request service."""
 
     def count():
         with connect() as db:
@@ -73,23 +75,23 @@ def write_probe(db):
 
 
 def test_success_is_committed(sign_in_as, probe, monkeypatch):
-    def succeed(db, coordinator, allocation):
+    def succeed(db, institution, request):
         write_probe(db)
-        return Allocation(id=1, remaining_portions=0, outstanding_portions=0, **allocation.model_dump())
+        return FoodRequest(id=1, outstanding_portions=1, **request.model_dump())
 
-    monkeypatch.setattr(service, "allocate", succeed)
-    sign_in_as("coordinator")
-    assert client.post("/api/allocations", json=ALLOCATION).status_code == 201
+    monkeypatch.setattr(service, "create", succeed)
+    sign_in_as("institution")
+    assert client.post("/api/requests", json=FOOD_REQUEST).status_code == 201
     assert probe() == 1
 
 
 def test_business_error_rolls_back(sign_in_as, probe, monkeypatch):
-    def fail(db, coordinator, allocation):
+    def fail(db, institution, request):
         write_probe(db)
         raise Conflict("Only 0 portions remain")
 
-    monkeypatch.setattr(service, "allocate", fail)
-    sign_in_as("coordinator")
-    response = client.post("/api/allocations", json=ALLOCATION)
+    monkeypatch.setattr(service, "create", fail)
+    sign_in_as("institution")
+    response = client.post("/api/requests", json=FOOD_REQUEST)
     assert (response.status_code, response.json()) == (409, {"detail": "Only 0 portions remain"})
     assert probe() == 0

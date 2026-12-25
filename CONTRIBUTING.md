@@ -10,7 +10,7 @@ One page for all five members. Change it through a pull request that the Team Le
 | Product Owner (PO) | Alireza Vesali | Priority, requirements, acceptance, questions to the teaching assistants |
 | Architecture Owner (AO) | Mohammad Ali Mirzayi | Contracts, data model, dependencies, technical decisions |
 | Team Member | Seyed Mohammad Mahdi Hosseini | Concurrency tests |
-| Team Member | Artin Borghi | Staging deployment, end-to-end tests |
+| Team Member | Artin Barghi | Staging deployment, end-to-end tests |
 
 Everyone, including the three leads, delivers a feature slice and reviews others. Slices and reviewer pairs are in [team and roles](docs/process/team.md).
 
@@ -45,28 +45,15 @@ Branch from the latest `integration`. Keep branches short: merge within two or t
 
 ## Commits
 
-```
-type(scope): summary
-
-Why the change is needed, when the diff does not show it.
-```
-
-| Part | Rule |
-|---|---|
-| type | `feat` `fix` `refactor` `test` `docs` `ci` `chore` `revert` |
-| scope | the card (`P06`), or `repo` `docs` `ci` `deps` |
-| summary | imperative, no final period, whole line 72 characters at most |
-
-- One logical change per commit.
-- **No AI co-author or "Generated with" lines.** The hook removes them; CI rejects them.
+- One logical change per commit. Write the message however you like.
 - Commit with your own account. It is how the teaching assistants see your work. Never commit for a teammate.
 
 ## Pull requests
 
 1. Run `./scripts/check`.
-2. Open a pull request into `integration`. Title it like a commit. Fill in the template and link the issue.
+2. Open a pull request into `integration`. Give it a short, clear title. Fill in the template and link the issue.
 3. The assigned reviewer reproduces the acceptance criteria. If they are unavailable, another non-author does. Reply within one day.
-4. The author fixes findings. The reviewer approves.
+4. The author fixes findings. The reviewer approves. GitHub also lets you merge your own pull request once `check` passes, but a teammate's review is strongly recommended.
 5. **Squash merge** into `integration`, so one card reads as one commit.
 6. Release: a pull request from `integration` to `main`, merged with a **merge commit**, then tag it.
 
@@ -95,7 +82,7 @@ Set once by the repository owner, after the repository is public:
 | Setting | Value |
 |---|---|
 | Default branch | `integration` |
-| Protect `main` and `integration` | Require a pull request, one approval and the `check` and `conventions` status checks. Block force pushes and deletion |
+| Protect `main` and `integration` | Require a pull request and the `check` status check. Approval is recommended, not required. Block force pushes and deletion |
 | Merge methods | Allow squash and merge commits. Disable rebase merging |
 | Squash commit message | Pull request title |
 | Access | All five members with write access; teaching assistants with read access or higher |

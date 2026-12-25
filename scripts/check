@@ -1,0 +1,22 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")/.."
+if [ -z "${TEST_DATABASE_URL:-}" ]; then
+    docker compose up -d --wait db
+    TEST_DATABASE_URL=postgresql://postgres@127.0.0.1:5433/surplus_test
+fi
+if [ "$TEST_DATABASE_URL" = "${DATABASE_URL:-}" ]; then
+    echo "Choose a separate test database before running checks." >&2
+    exit 1
+fi
+export DATABASE_URL="$TEST_DATABASE_URL" NEXT_TELEMETRY_DISABLED=1
+uv sync --directory api --locked
+npm ci --prefix web --no-audit --no-fund
+npm run format:check --prefix web
+npm run typecheck --prefix web
+npm run build --prefix web
+cd api
+.venv/bin/ruff format --check .
+.venv/bin/ruff check .
+.venv/bin/python -m app.database
+.venv/bin/python -m pytest -q

@@ -1,0 +1,10 @@
+#!/bin/sh
+# Build the web client and run the app. Starts the local database when DATABASE_URL is unset.
+set -eu
+cd "$(dirname "$0")/.."
+if [ -z "${DATABASE_URL:-}" ]; then
+    docker compose up -d --wait db
+    export DATABASE_URL=postgresql://postgres@127.0.0.1:5433/surplus_dev
+fi
+npm run build --prefix web
+exec ./scripts/start

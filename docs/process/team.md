@@ -7,7 +7,7 @@
 | M1 | Soroush Poornasiri            | Team Lead          | `seenpeh`   | seenpeh@gmail.com            |
 | M2 | Alireza Vesali                | Product Owner      | To be added | alireza.vesali2210@gmail.com |
 | M3 | Mohammad Ali Mirzayi          | Architecture Owner | To be added | moalimirinfinity@gmail.com   |
-| M4 | Artin Borghi                  | Team Member        | To be added | To be added                  |
+| M4 | Artin Barghi                  | Team Member        | To be added | To be added                  |
 | M5 | Seyed Mohammad Mahdi Hosseini | Team Member        | To be added | mohammad06mahdi@gmail.com    |
 
 The team chose to list email addresses here, so they are public with the repository. The IDs stay stable. The other documents use first names: Soroush, Alireza, Mohammad Ali, Artin and Mahdi.
