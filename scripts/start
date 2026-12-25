@@ -1,0 +1,8 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")/../api"
+: "${DATABASE_URL:?Set DATABASE_URL to the application PostgreSQL database}"
+test -f ../web/out/index.html || { echo "Run the web build before startup" >&2; exit 1; }
+uv sync --locked --no-dev --inexact
+.venv/bin/python -m app.database
+exec .venv/bin/python -m uvicorn app.main:app --host "${HOST:-127.0.0.1}" --port "${PORT:-8000}"
