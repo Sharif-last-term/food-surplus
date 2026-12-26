@@ -14,5 +14,16 @@ __pycache__/
 !.env.example
 .DS_Store
 
+# agent instructions and settings: each member keeps them locally
+AGENTS.md
+CLAUDE.md
+CLAUDE.local.md
+.agents/
+.claude/
+.codex/
+.mcp.json
+.playwright-mcp/
+agent-kit.zip
+
 # course brief: the teaching assistants own it, so it stays out of a public repository
 ASDCourseProject-*.pdf
