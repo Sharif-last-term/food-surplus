@@ -28,7 +28,8 @@ The routes and models exist under `api/app/features/` and answer 501 until their
 |---|---|---|
 | P05 | `POST /api/accounts` | Send email, password, display name and role. Accept only `donor` or `institution` and return the new ID and role. A repeated email yields 409. |
 | P05 | `POST /api/sessions`, `GET /api/me` | Sign in and return the authenticated ID and role. Derive ownership on the server. |
-| P06 | `POST /api/offers`, `GET /api/offers/{id}` | Submit the offer below. Return it with its ID, review state and remaining portions. |
+| P05 | `POST /api/sign-out` | Send an empty object. End the session on the server, clear the cookie and return 204. |
+| P06 | `POST /api/offers`, `GET /api/offers/{id}` | Submit the offer below. Return it with its ID, review state, remaining portions and `review_reason`. The reason is null unless the reviewer gave one. |
 | P07 | `POST /api/requests`, `GET /api/requests/{id}` | Send food type, portions, receive_from and receive_until. Return them with the ID and outstanding portions. |
 | P07 | `POST /api/institution`, `GET /api/institution` | Save or replace the signed-in institution's address and contact, then return them. The name is the account's display name. |
 | P08 | `POST /api/offers/{id}/review` | Submit an approved or rejected decision. Store the reviewer and time. Require a reason on rejection. |
@@ -36,7 +37,7 @@ The routes and models exist under `api/app/features/` and answer 501 until their
 
 Mohammad Ali (Architecture Owner) accepted the registration and institution profile operations on 25 December 2026. Soroush still confirms registration as the P05 owner. The other operations remain proposals.
 
-Two card criteria still need a contract. P05 includes sign-out: Soroush proposes the operation. P06 shows the donor why an offer was rejected, but the offer response has no reason field: Alireza and Artin agree on one.
+Sign-out and `review_reason` were proposed on 26 December 2026 and are not in the code yet. Soroush confirms sign-out. Alireza and Artin confirm `review_reason`, which P06 adds to the offer model.
 
 Reviewers need a pending queue and coordinators need eligible offers and open requests. Alireza and Mohammad Ali own the proposed collection reads `GET /api/offers` and `GET /api/requests`. The offer list gives a coordinator approved, unexpired offers with portions left; P09 checks type and receiving window against the chosen request. Agree on role filtering with Soroush, Artin and Mahdi before integrating. Soroush owns registration and privileged role assignment under R3. Staff accounts are pre-provisioned for the demo, so Phase 1 has no role-assignment operation.
 
@@ -58,7 +59,7 @@ Pair it with a request for 20 portions of rice from 10:00 to 11:00 UTC. An appro
 Fields added in the response after submitting the offer, before P08 review
 
 ```json
-{"id": 41, "review_state": "pending", "remaining_portions": 30}
+{"id": 41, "review_state": "pending", "review_reason": null, "remaining_portions": 30}
 ```
 
 Example response after P09 allocates 20 portions to request 52
