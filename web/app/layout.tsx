@@ -5,6 +5,7 @@ import "./style.css";
 export const metadata = { title: "هماهنگی غذای مازاد" };
 
 const pages = [
+  ["/offers/", "پیشنهادهای اهدا"],
   ["/requests/", "درخواست‌های غذا"],
   ["/reviews/", "بررسی غذا"],
   ["/allocations/", "تخصیص"],

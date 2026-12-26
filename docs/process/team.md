@@ -5,10 +5,10 @@
 | ID | Name                          | DAD role           | GitHub      | Email                        |
 | -- | ----------------------------- | ------------------ | ----------- | ---------------------------- |
 | M1 | Soroush Poornasiri            | Team Lead          | `seenpeh`   | seenpeh@gmail.com            |
-| M2 | Alireza Vesali                | Product Owner      | To be added | alireza.vesali2210@gmail.com |
-| M3 | Mohammad Ali Mirzayi          | Architecture Owner | To be added | moalimirinfinity@gmail.com   |
-| M4 | Artin Barghi                  | Team Member        | To be added | To be added                  |
-| M5 | Seyed Mohammad Mahdi Hosseini | Team Member        | To be added | mohammad06mahdi@gmail.com    |
+| M2 | Alireza Vesali                | Product Owner      | `AlirezaVesali` | alireza.vesali2210@gmail.com |
+| M3 | Mohammad Ali Mirzayi          | Architecture Owner | `moalimir` | moalimirinfinity@gmail.com   |
+| M4 | Artin Barghi                  | Team Member        | `artinartin` | To be added                  |
+| M5 | Seyed Mohammad Mahdi Hosseini | Team Member        | `teibur` | mohammad06mahdi@gmail.com    |
 
 The team chose to list email addresses here, so they are public with the repository. The IDs stay stable. The other documents use first names: Soroush, Alireza, Mohammad Ali, Artin and Mahdi.
 
@@ -19,10 +19,10 @@ Each member delivers one feature across the interface, database and tests, and r
 | Member       | Feature                                  | Cards         | Also responsible for                                                                                                           | Work reviewed by |
 | ------------ | ---------------------------------------- | ------------- | ------------------------------------------------------------------------------------------------------------------------------ | ---------------- |
 | Soroush      | Registration, sign-in and access control | P01, P05, P12 | Daily check-in, board, WIP limits, blockers, TA access                                                                         | Mohammad Ali     |
-| Alireza      | Food offers and donor balance            | P06, P10      | Backlog priority, TA questions, acceptance, demo                                                                               | Artin            |
+| Alireza      | Food offers and donor balance            | P06, P10, P13 | Backlog priority, TA questions, acceptance, demo                                                                               | Artin            |
 | Mohammad Ali | Institution requests and tracking        | P03, P07      | API contract, data model, migrations, architecture proof, build, automated checks, shared form patterns, status labels, errors | Mahdi            |
 | Artin        | Food review and decisions                | P04, P08, P11 | Staging deployment, end-to-end testing, defect coordination                                                                    | Alireza          |
-| Mahdi        | Manual matching, allocation and balances | P02, P09      | Concurrency tests                                                                                                              | Soroush          |
+| Mahdi        | Manual matching, allocation and balances | P02, P09, P21 | Concurrency tests                                                                                                              | Soroush          |
 
 Artin has three cards and one person holds one active card. Agree early who pairs on P04 or takes over P08, and record it on the board.
 
@@ -34,7 +34,7 @@ Artin has three cards and one person holds one active card. Agree early who pair
 | Product Owner (PO)      | Alireza      | Owns the vision and backlog order, takes questions to the teaching assistants, records decisions on R1–R3, accepts finished outcomes and leads the demo.                          |
 | Architecture Owner (AO) | Mohammad Ali | Guides technical decisions: API contract, data model and balance rules. Tracks technical risks and refactoring, and confirms that A1–A5 prove the architecture.                   |
 
-Nobody approves their own work. The reviewer above checks it.
+Nobody approves their own work. The reviewer above checks it, except P13, which Soroush reviews.
 
 ## Kickoff record
 

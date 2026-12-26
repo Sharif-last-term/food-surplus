@@ -27,7 +27,7 @@ Every issue belongs to one milestone. Tag the released commit on `main`.
 
 - One card is one outcome a user or reviewer can check, small enough to finish in a few days. Split anything larger.
 - IDs are `P01`, `P02` and so on. Never reuse or renumber them. New cards take the next free number.
-- A card is a GitHub issue (use the Card template) with an owner, reviewer, acceptance criteria and dependencies. Until the GitHub board opens, [board.md](docs/process/board.md) holds the cards; afterwards GitHub is the only board.
+- A card is a [GitHub issue](https://github.com/Sharif-last-term/food-surplus/issues) (use the Card template) with an owner, reviewer, acceptance criteria and dependencies. Until the GitHub board opens, [board.md](docs/process/board.md) holds the columns; afterwards GitHub is the only board.
 - Columns: Backlog → Ready → In Progress → Review → Verify → Done. Exit conditions are on the [board](docs/process/board.md).
 - One active card per person. Respect the [WIP limits](docs/process/wip-limits.md) and pull by the [priority rules](docs/process/prioritization.md).
 - Blocked: leave the card in place, add the `blocked` label with the reason, follow-up owner and next check time.
@@ -77,7 +77,7 @@ Keep a pull request under about 400 changed lines, not counting lock files.
 
 ## Repository settings
 
-Set once by the repository owner, after the repository is public:
+Target settings, set by a repository admin. [CI/CD](docs/operations/ci-cd.md#branch-and-release-rules) records what is still missing:
 
 | Setting | Value |
 |---|---|

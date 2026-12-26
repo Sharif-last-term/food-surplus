@@ -56,7 +56,7 @@ Add `rules.py` when a feature has its first real decision. [test_architecture.py
 
 ## Building a slice
 
-Routes, models and page already exist, except registration (P05) and the institution profile (P07). Unfinished services answer 501 with their card number.
+Routes, models and page already exist, except registration and sign-out (P05) and the institution profile (P07). Unfinished services answer 501 with their card number.
 
 1. Write a test through the API with `TestClient`. Before P05 ships, set the caller with `app.dependency_overrides[current_account]`, as in [test_access.py](../../api/tests/test_access.py). To test the session cookie itself, use `TestClient(app, base_url="https://testserver")`: the cookie is `Secure`, so the default `http` client never sends it back. Add a public route such as registration to `PUBLIC` in that file.
 2. Add a migration if the data changes.
@@ -70,7 +70,7 @@ A rule and its use look like this:
 # rules.py
 def check_deadline(pickup_deadline: datetime, now: datetime) -> None:
     if pickup_deadline <= now:
-        raise Invalid("The pickup deadline has passed")
+        raise Invalid("مهلت دریافت گذشته است.")
 
 # service.py
 def create(db: Connection, donor: Account, offer: OfferInput) -> Offer:

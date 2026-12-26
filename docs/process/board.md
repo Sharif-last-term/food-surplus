@@ -1,11 +1,11 @@
 # Kanban Board
 
-This file is the board until the GitHub board opens. When it opens, Soroush creates one issue per card, copies the current columns and any history, and replaces the table and log here with a link. From then on, move cards on GitHub only. Each card appears in one column. Use the [backlog](work-items.md) for acceptance criteria and [team table](team.md) for reviewers.
+This file is the board until the GitHub board opens. Each card already has a [GitHub issue](https://github.com/Sharif-last-term/food-surplus/issues). When the board opens, Soroush adds the issues, copies the current columns and any history, and replaces the table and log here with a link. From then on, move cards on GitHub only. Each card appears in one column. Use the [backlog](work-items.md) for acceptance criteria and [team table](team.md) for reviewers.
 
 | Column | Cards in pull order | Exit condition |
 |---|---|---|
-| Backlog | P04, P05, P06, P07, P08, P09, P10, P11, P12 | Prerequisites are satisfied and the team selects the item. |
-| Ready | Empty | The owner has capacity and understands acceptance. |
+| Backlog | P04, P05, P06, P07, P08, P09, P10, P11, P12, P21 | Prerequisites are satisfied and the team selects the item. |
+| Ready | P13 | The owner has capacity and understands acceptance. |
 | In Progress | P01 | The owner has prepared the result for a peer to inspect. |
 | Review | P02, P03 | A peer has checked the result and resolved findings with the owner. |
 | Verify | Empty | The required environment and actual outcome are recorded. |
