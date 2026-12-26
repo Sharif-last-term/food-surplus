@@ -23,7 +23,7 @@ Each row defines one card on the [board](board.md). P01–P03 cover local readin
 
 P13 and P21 were proposed on 25 December 2026 and await the team's agreement. P14–P20 are not in use.
 
-**Parallel start.** After P01–P03, all five slices are eligible for local development. Artin takes P04 or P08 one at a time. Use test identities, mock responses and seeded records locally. Seed a pending offer for P08 and an approved offer plus a request for P09. Before closing each slice, verify the real UI, API and database path with access controls enabled.
+**Parallel start.** After P01–P03, all five slices are eligible for local development. Artin takes P04 first, then P08. Use test identities, mock responses and seeded records locally. Seed a pending offer for P08 and an approved offer plus a request for P09. Before closing each slice, verify the real UI, API and database path with access controls enabled.
 
 **Definition of Done.** The shared rules are in [how we work](../../CONTRIBUTING.md#definition-of-done). In addition, P02, P03 and P05–P10 require passing checks and peer verification against the real local stack. P04 proves deployment and P11 reruns the integrated workflow on the externally accessible build.
 
