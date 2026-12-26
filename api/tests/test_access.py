@@ -40,6 +40,8 @@ def test_anonymous_is_rejected(method, path):
 @pytest.mark.parametrize(
     ("role", "method", "path"),
     [
+        ("institution", "post", "/api/offers"),
+        ("institution", "get", "/api/offers"),
         ("donor", "post", "/api/requests"),
         ("donor", "get", "/api/requests"),
         ("donor", "post", "/api/offers/1/review"),
