@@ -30,7 +30,7 @@ Set up your clone with the [root README](../README.md) and follow [how we work](
 |---|---|
 | [Vision statement](product/vision.md) | User needs, scope, business rules and measurable outcome |
 | [Kanban board](process/board.md) | Current status and dated movement history |
-| [Work items](process/work-items.md) | Twelve cards with owners, dependencies and acceptance criteria |
+| [Work items](process/work-items.md) | Fourteen cards with owners, dependencies and acceptance criteria |
 | [WIP limits](process/wip-limits.md) | Capacity limits and how the team responds to a full queue |
 | [Just-in-time prioritization](process/prioritization.md) | A recorded decision explaining why the team chose one card over another |
 | [Proven architecture](architecture/proof.md) | A running deployment and observed results for A1–A5 |
@@ -43,10 +43,10 @@ Use the [CI/CD plan](operations/ci-cd.md) to record build, test and deployment e
 |---|---|
 | 25–26 Dec | First commits and push, teaching assistant access, P01–P03 reviewed. |
 | 26–27 Dec | P04: hosted CI, server and a deployed status page. |
-| 26–29 Dec | P05–P09 in parallel with plain screens. |
+| 26–29 Dec | P05–P09 in parallel with plain screens. P13 by 26 December. |
 | 30–31 Dec | P10, then P11. |
-| 31 Dec–1 Jan | P12. |
+| 31 Dec–1 Jan | P12 and the first P21 review. |
 
-This plan was proposed on 25 December 2026 and awaits the team's agreement. The original plan expected P01–P03 by 13 December and P05–P09 by 25 December. Neither target was met: P01–P03 still await review and P05–P09 have not started.
+This plan was proposed on 25 December 2026 and awaits the team's agreement. The original plan expected P01–P03 by 13 December and P05–P09 by 25 December. Neither target was met: P01–P03 still await review. P05–P09 have scaffolded routes, models and pages, but no working behavior.
 
 Use these dates to review progress. Select work according to the current board and available capacity.

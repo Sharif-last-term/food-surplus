@@ -16,7 +16,7 @@ cd food-surplus
 ./scripts/dev
 ```
 
-Open http://127.0.0.1:8000 and expect **All services connected**. The API reference is at `/docs`.
+Open http://127.0.0.1:8000 and expect **همه سرویس‌ها متصل‌اند** (all services connected). The API reference is at `/docs`.
 
 Without Docker, run PostgreSQL 15 yourself, create two databases and set `DATABASE_URL` and `TEST_DATABASE_URL`.
 

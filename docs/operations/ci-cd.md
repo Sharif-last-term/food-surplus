@@ -8,13 +8,13 @@ For P03, build the web client, apply migrations to an isolated test database and
 
 ## Hosted workflow
 
-The [CI workflow](../../.github/workflows/ci.yml) runs these checks with an isolated PostgreSQL service and uploads the release archive only after a successful job. It has not run on GitHub yet, and no staging host or deployment job exists. P04 adds them. Check that the team and TAs can reach the host and that GitHub can deploy to it. Prefer a domestic provider where practical.
+The [CI workflow](../../.github/workflows/ci.yml) runs these checks with an isolated PostgreSQL service and uploads the release archive only after a successful job. It has run on GitHub since 25 December 2026. No staging host or deployment job exists yet. P04 adds them. Check that the team and TAs can reach the host and that GitHub can deploy to it. Prefer a domestic provider where practical.
 
 Squash merge feature pull requests into `integration`. Merge the release pull request into `main` with a merge commit. Pull request rules are in [CONTRIBUTING](../../CONTRIBUTING.md).
 
 ### Branch and release rules
 
-These rules and the table below are the target. Today the workflow only checks the change and uploads the archive. P04 adds the checksum, the staging deployment and the hosted smoke test. Production promotion comes with the first release.
+These rules and the table below are the target. Today the workflow only checks the change and uploads the archive. P04 adds the checksum, the staging deployment and the hosted smoke test. Production promotion comes with the first release. GitHub currently blocks only force pushes and deletion on the shared branches; it does not yet require a pull request or a passing `check`. The `main` branch does not exist yet. P04 completes both.
 
 1. Start every feature from the latest `integration` commit on a new branch such as `feature/p06-food-offer`. Target `integration` in the feature PR and require passing checks before merge. Ask for a peer review.
 2. Use `integration` as the shared merge branch and staging deployment source. The team and TAs verify features in staging.

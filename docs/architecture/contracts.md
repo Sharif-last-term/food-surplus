@@ -6,7 +6,7 @@ Text a user can see, including the `detail` string of an error, is Persian. Fiel
 
 ## Running today
 
-FastAPI serves the Next.js static export and the API on one origin. The browser requests `GET /api/health` on load and on **Check again**. A successful read of the migrated allocations table yields HTTP 200 and `{"status":"ready"}`. A PostgreSQL connection or query failure yields HTTP 503 and `{"detail":"Database unavailable"}`. The client also shows a retry action on a timeout or invalid response. A successful check establishes connectivity only.
+FastAPI serves the Next.js static export and the API on one origin. The browser requests `GET /api/health` on load and on **بررسی دوباره** (check again). A successful read of the migrated allocations table yields HTTP 200 and `{"status":"ready"}`. A PostgreSQL connection or query failure yields HTTP 503 and `{"detail":"Database unavailable"}`. This detail is for operators, so it stays English; the page shows its own Persian message. The client also shows a retry action on a timeout or invalid response. A successful check establishes connectivity only.
 
 The [initial SQL migration](../../api/migrations/001_core.sql) creates the shared data model. The [runner](../../api/app/database.py) applies numbered files in lexical order inside a transaction. It records each filename in `schema_migrations` and serializes parallel startup. Keep applied files immutable. Coordinate the next three-digit prefix with Mohammad Ali and test the change on an empty database and an existing schema.
 
@@ -22,7 +22,7 @@ The initial migration establishes identifiers and relationships. P05 adds creden
 
 ## Proposed slice interfaces for team review
 
-The routes and models exist under `api/app/features/` and answer 501 until their card ships. Registration and the institution profile have no route or model yet; P05 and P07 add them. Use these examples as fixtures. Soroush coordinates authentication, Mohammad Ali coordinates the data contract and the owner updates the interactive API reference through FastAPI models.
+The routes and models exist under `api/app/features/` and answer 501 until their card ships. Registration, sign-out and the institution profile have no route or model yet; P05 and P07 add them. Use these examples as fixtures. Soroush coordinates authentication, Mohammad Ali coordinates the data contract and the owner updates the interactive API reference through FastAPI models.
 
 | Card | Proposed operation | Input and observable result |
 |---|---|---|
@@ -35,6 +35,8 @@ The routes and models exist under `api/app/features/` and answer 501 until their
 | P09 | `POST /api/allocations` | Send offer_id, request_id and portions. Return the allocation ID and both new balances. |
 
 Mohammad Ali (Architecture Owner) accepted the registration and institution profile operations on 25 December 2026. Soroush still confirms registration as the P05 owner. The other operations remain proposals.
+
+Two card criteria still need a contract. P05 includes sign-out: Soroush proposes the operation. P06 shows the donor why an offer was rejected, but the offer response has no reason field: Alireza and Artin agree on one.
 
 Reviewers need a pending queue and coordinators need eligible offers and open requests. Alireza and Mohammad Ali own the proposed collection reads `GET /api/offers` and `GET /api/requests`. The offer list gives a coordinator approved, unexpired offers with portions left; P09 checks type and receiving window against the chosen request. Agree on role filtering with Soroush, Artin and Mahdi before integrating. Soroush owns registration and privileged role assignment under R3. Staff accounts are pre-provisioned for the demo, so Phase 1 has no role-assignment operation.
 
