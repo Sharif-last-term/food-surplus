@@ -27,8 +27,8 @@ Every issue belongs to one milestone. Tag the released commit on `main`.
 
 - One card is one outcome a user or reviewer can check, small enough to finish in a few days. Split anything larger.
 - IDs are `P01`, `P02` and so on. Never reuse or renumber them. New cards take the next free number.
-- A card is a [GitHub issue](https://github.com/Sharif-last-term/food-surplus/issues) (use the Card template) with an owner, reviewer, acceptance criteria and dependencies. Until the GitHub board opens, [board.md](docs/process/board.md) holds the columns; afterwards GitHub is the only board.
-- Columns: Backlog → Ready → In Progress → Review → Verify → Done. Exit conditions are on the [board](docs/process/board.md).
+- A card is a [GitHub issue](https://github.com/Sharif-last-term/food-surplus/issues) (use the Card template) with an owner, reviewer, acceptance criteria and dependencies. The [GitHub project](https://github.com/orgs/Sharif-last-term/projects/2) is the only board.
+- Columns: Backlog → Ready → In Progress → Review → Verify → Done. Exit conditions are in the [project's README](https://github.com/orgs/Sharif-last-term/projects/2).
 - One active card per person. Respect the [WIP limits](docs/process/wip-limits.md) and pull by the [priority rules](docs/process/prioritization.md).
 - Blocked: leave the card in place, add the `blocked` label with the reason, follow-up owner and next check time.
 - Record each move on the day it happens.
