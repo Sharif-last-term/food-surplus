@@ -6,7 +6,7 @@ Each row defines one card on the [board](board.md). P01–P03 cover local readin
 
 | ID | Outcome | Owner | Start after | Acceptance criteria |
 |---|---|---|---|---|
-| P01 | Traceable team workspace | Soroush | None | Record the board, five named roles, GitHub usernames, availability, common tool and [setup exercise](team.md#kickoff-record) results. Mohammad Ali verifies all five entries. |
+| P01 | Traceable team workspace | Soroush | None | Record the board, five named roles, GitHub usernames and [availability](team.md#kickoff-record). Mohammad Ali verifies all five entries. |
 | P02 | Persistent application data | Mahdi | None | Agree on the [API contract](../architecture/contracts.md), example responses and data relationships. Migrate an empty PostgreSQL database. Write and read a sample record. Reject negative amounts and invalid references. |
 | P03 | Running application and automated checks | Mohammad Ali | None | A Next.js page receives a FastAPI response. A failing test stops local release packaging. The corrected build passes and produces an archive. |
 | P04 | Repeatable internet deployment | Artin | P01, P02, P03 | Once authorized, verify TA access, branch protections and hosted CI failure and recovery under the [delivery plan](../operations/ci-cd.md). Deploy a reviewed change from `integration` to staging over HTTPS. Verify the page and API database connectivity externally. Record the revision. |

@@ -203,7 +203,7 @@ Use the terms in bold for cards, interface labels and team discussions. Keep API
 
 | English | توسعه با کمک هوش مصنوعی |
 |---|---:|
-| **Shared AI tool**<br>The single AI tool used by all five team members. The team records its choice and one example per member in P01. | <span dir="rtl" lang="fa">**ابزار هوش مصنوعی مشترک**<br>یک ابزار واحد که هر پنج عضو تیم استفاده می‌کنند. انتخاب تیم و یک نمونه استفاده هر نفر در کارت اول ثبت می‌شود.</span> |
+| **Shared AI tool**<br>The single AI tool used by all five team members. | <span dir="rtl" lang="fa">**ابزار هوش مصنوعی مشترک**<br>یک ابزار واحد که هر پنج عضو تیم استفاده می‌کنند.</span> |
 | **AI agent**<br>An assistant that can use tools to carry out an assigned task. The human owner checks the result. | <span dir="rtl" lang="fa">**عامل هوش مصنوعی**<br>دستیاری که برای انجام کار مشخص از ابزارها استفاده می‌کند. مسئول انسانی کارت نتیجه را بررسی می‌کند.</span> |
 | **Project instructions**<br>Team conventions and local instructions that guide work on a card. | <span dir="rtl" lang="fa">**دستورالعمل پروژه**<br>توافق‌های تیم و دستورهای محلی که شیوه انجام کار روی کارت را مشخص می‌کنند.</span> |
 | **Prompt**<br>The request given to an assistant, including context, constraints and the desired result. | <span dir="rtl" lang="fa">**درخواست از دستیار یا پرامپت**<br>متنی که زمینه، محدودیت‌ها و نتیجه مورد انتظار را برای دستیار توضیح می‌دهد.</span> |
