@@ -2,7 +2,7 @@
 
 ## Language
 
-Text a user can see, including the `detail` string of an error, is Persian. Field names, enum values and stored codes stay English. FastAPI field validation errors are English, so `web/lib/api.ts` replaces them with one Persian message. Format dates with `Intl.DateTimeFormat("fa-IR", { timeZone: "Asia/Tehran" })`.
+Text a user can see, including the `detail` string of an error, is Persian. Field names, enum values and stored codes stay English. FastAPI field validation errors are English, so `web/lib/api.ts` replaces them with one Persian message. It also replaces the browser's network and timeout errors. Send a portion count as a number or as a string of Persian, Arabic or Latin digits; responses always use numbers. Format dates with `Intl.DateTimeFormat("fa-IR", { timeZone: "Asia/Tehran" })`.
 
 ## Running today
 
