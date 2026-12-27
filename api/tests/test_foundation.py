@@ -52,3 +52,9 @@ def test_export():
     assert response.status_code == 200
     assert '<html lang="fa" dir="rtl">' in response.text
     assert "هماهنگی غذای مازاد" in response.text
+
+
+def test_missing_page_is_persian():
+    response = client.get("/no-such-page")
+    assert response.status_code == 404
+    assert "صفحه پیدا نشد" in response.text

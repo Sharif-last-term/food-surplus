@@ -23,7 +23,7 @@ These rules and the table below are the target. Today the workflow only checks t
 
 | Trigger | Action and pass condition | Owner |
 |---|---|---|
-| Pull request opened or updated | Migrate an empty test PostgreSQL database and run FastAPI tests. Pass the web format check, type check and build. The web client has no automated tests yet. | Mohammad Ali and author |
+| Pull request opened or updated | Migrate an empty test PostgreSQL database and run FastAPI tests. Pass the web format check, type check and build. Run the web client's API helper tests. Pages have no automated browser tests yet. | Mohammad Ali and author |
 | Before merge | Reviewer checks acceptance criteria. Failed checks block the merge. Review is recommended, not enforced. | Card reviewer |
 | Merge to `integration` | Package the tested build. Record the commit and artifact checksum. Deploy that build to staging and run the smoke test. | Artin with Mohammad Ali |
 | Release PR merged to `main` | Record the release commit. Verify the approved staging artifact and promote it to production. Run the smoke test again. | Artin with Mohammad Ali |
