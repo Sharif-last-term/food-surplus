@@ -38,17 +38,15 @@ Nobody approves their own work. The reviewer above checks it, except P13, which 
 
 ## Kickoff record
 
-Soroush fills in this table during P01. Each member uses the shared tool to identify the owner, reviewer and prerequisites for P09, then predicts the outcome of [scenario A5](../architecture/proof.md#proof-scenarios-for-p11). Check the answer against the work items and record the result.
+Soroush fills in this table during P01. Mohammad Ali verifies all five entries.
 
-**Shared AI tool** — Not chosen. Codex and Claude Code are the candidates. The course brief recommends GapGPT, GitHub Copilot, Cursor and Windsurf, so Alireza first asks the teaching assistants whether another tool is acceptable.
-
-| Member       | Availability | Exercise evidence |
-| ------------ | ------------ | ----------------- |
-| Soroush      | Pending      | Pending           |
-| Alireza      | Pending      | Pending           |
-| Mohammad Ali | Pending      | Pending           |
-| Artin        | Pending      | Pending           |
-| Mahdi        | Pending      | Pending           |
+| Member       | Availability |
+| ------------ | ------------ |
+| Soroush      | Pending      |
+| Alireza      | Pending      |
+| Mohammad Ali | Thursday evening |
+| Artin        | Pending      |
+| Mahdi        | Pending      |
 
 ## Vertical slice ownership
 
@@ -59,7 +57,7 @@ Soroush, Alireza, Mohammad Ali, Artin and Mahdi own P05 to P09 in that order. Ea
 - The teaching assistants are the stakeholders. Alireza (Product Owner) brings them ambiguous cases with examples and records each answer, date and impact in the relevant issue.
 - Record the owner, review, checks and evidence on the card. Use individual accounts and link each issue to its pull request. Soroush verifies TA access.
 - The reviewer runs the change and checks acceptance criteria. Any other member except the author can cover an unavailable reviewer. The author resolves findings.
-- All five members must use **the same AI tool**. Confirm the choice and everyone's access before development. Record the choice and one example of use per person in the kickoff record. Use synthetic data and keep secrets out of prompts.
+- All five members must use **the same AI tool**. P13 tracks the teaching assistants' answer on the choice. Use synthetic data and keep secrets out of prompts.
 - At the daily check-in, address blocked work and pending reviews first. If one person is overloaded, agree on a new owner for the next item and update the board.
 
 [Documentation](../README.md)

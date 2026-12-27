@@ -20,7 +20,7 @@ The team will build a web workflow for donating, requesting, reviewing and alloc
 Set up your clone with the [root README](../README.md) and follow [how we work](../CONTRIBUTING.md). Then:
 
 1. Read the [vision](product/vision.md). For the demo, offer 30 meals, request 20, approve the food and allocate 20. Both parties should see the correct balances after signing in again.
-2. Fill in the [kickoff record](process/team.md#kickoff-record). Confirm availability, the shared AI tool and peer reviewers. Alireza (Product Owner) records stakeholder decisions on the three proposed business rules.
+2. Fill in the [kickoff record](process/team.md#kickoff-record). Confirm availability and peer reviewers. Alireza (Product Owner) records stakeholder decisions on the three proposed business rules.
 3. Review the [board](process/board.md). Mohammad Ali reviews P01, Soroush reviews P02 and Mahdi reviews P03. Keep the results and decisions with each card.
 4. Once P01–P03 pass review, start the five feature slices as capacity opens. Artin takes P04 and P08 separately. P11 requires the hosted build and the complete workflow.
 
@@ -47,6 +47,6 @@ Use the [CI/CD plan](operations/ci-cd.md) to record build, test and deployment e
 | 30–31 Dec | P10, then P11. |
 | 31 Dec–1 Jan | P12 and the first P21 review. |
 
-This plan was proposed on 25 December 2026 and awaits the team's agreement. The original plan expected P01–P03 by 13 December and P05–P09 by 25 December. Neither target was met: P01–P03 still await review. P05–P09 have scaffolded routes, models and pages, but no working behavior.
+This plan was proposed on 25 December 2026 and awaits the team's agreement. The original plan expected P01–P03 by 13 December and P05–P09 by 25 December. Neither target was met. As of 27 December, P01 awaits availability from four members, P02 is done and P03 awaits Mahdi's confirmation of the recorded evidence. P05–P09 have scaffolded routes, models and pages, but no working behavior.
 
 Use these dates to review progress. Select work according to the current board and available capacity.
