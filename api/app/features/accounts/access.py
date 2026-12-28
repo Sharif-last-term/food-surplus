@@ -10,9 +10,10 @@ from app.features.accounts import service
 from app.features.accounts.models import Account, Role
 
 SESSION_COOKIE = "session"
+SessionCookie = Annotated[str | None, Cookie(alias=SESSION_COOKIE)]
 
 
-def session_token(session: Annotated[str | None, Cookie(alias=SESSION_COOKIE)] = None) -> str:
+def session_token(session: SessionCookie = None) -> str:
     if not session:
         raise Unauthenticated("ابتدا وارد شوید.")
     return session

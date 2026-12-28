@@ -2,7 +2,7 @@
 
 ## Language
 
-Text a user can see, including the `detail` string of an error, is Persian. Field names, enum values and stored codes stay English. FastAPI field validation errors are English, so `web/lib/api.ts` replaces them with one Persian message. It also replaces the browser's network and timeout errors. Send a portion count as a number or as a string of Persian, Arabic or Latin digits; responses always use numbers. Format dates with `Intl.DateTimeFormat("fa-IR", { timeZone: "Asia/Tehran" })`.
+Text a user can see, including the `detail` string of an error, is Persian. Field names, enum values and stored codes stay English. Validation errors return a generic Persian message without echoing submitted data. `web/lib/api.ts` translates network and timeout errors. Send a portion count as a number or as a string of Persian, Arabic or Latin digits; responses always use numbers. Format dates with `Intl.DateTimeFormat("fa-IR", { timeZone: "Asia/Tehran" })`.
 
 ## Running today
 
@@ -20,6 +20,14 @@ The [initial SQL migration](../../api/migrations/001_core.sql) creates the share
 
 The initial migration establishes identifiers and relationships. P05 adds credentials and account identity. P07 adds a table for institution profile details, one row per institution. The API must enforce role and record access for reads and writes. A foreign key verifies existence only.
 
+## Registration and sessions (P05)
+
+Migration 003 adds credentials and sessions without changing existing account IDs. Only donors and institutions may self-register. Emails are trimmed and lowercased before lookup and insertion. Passwords must contain 15–256 characters. Store a random per-account salt and a scrypt digest. Duplicate emails roll back the entire registration.
+
+Registration returns the account ID and role. Sign in separately to receive a Secure, HttpOnly, SameSite=Lax session cookie. The database keeps a digest of the random token for at most 12 hours of access. Each authenticated request looks up the current role. Signing in again replaces the previous session in the same browser. Account routes refuse POSTs marked cross-site or same-site by the browser’s Fetch Metadata headers. Sign-out revokes the current session and clears its cookie. Use HTTPS for deployment and loopback for local browser testing.
+
+Before public deployment, configure request throttling for registration and sign-in on the hosting proxy. The application does not currently enforce a rate limit.
+
 ## Institution access (P07)
 
 Migration 002 adds the profile table. The session determines the institution. A missing profile returns 404. Saving the address and contact replaces the current profile. Only institutions can read or write their own profile.
@@ -30,7 +38,7 @@ The request form accepts Gregorian dates at Tehran local time (UTC+03:30 for cur
 
 ## Proposed slice interfaces for team review
 
-The routes and models exist under `api/app/features/` and answer 501 until their card ships. P07 implements the profile and request routes below. Real sessions, registration and sign-out depend on P05. Use these examples as fixtures. Soroush coordinates authentication, Mohammad Ali coordinates the data contract and the owner updates the interactive API reference through FastAPI models.
+The routes and models exist under `api/app/features/` and answer 501 until their card ships. P07 implements the profile and request routes below. P05 implements registration, sign-in, session lookup and sign-out. Use these examples as fixtures. Soroush coordinates authentication, Mohammad Ali coordinates the data contract and the owner updates the interactive API reference through FastAPI models.
 
 | Card | Proposed operation | Input and observable result |
 |---|---|---|
@@ -45,7 +53,7 @@ The routes and models exist under `api/app/features/` and answer 501 until their
 
 Mohammad Ali (Architecture Owner) accepted the registration and institution profile operations on 25 December 2026. Soroush still confirms registration as the P05 owner. The other operations remain proposals.
 
-Sign-out and `review_reason` were proposed on 26 December 2026 and are not in the code yet. Soroush confirms sign-out. Alireza and Artin confirm `review_reason`, which P06 adds to the offer model.
+Sign-out and `review_reason` were proposed on 26 December 2026. Sign-out is implemented on P05. Alireza and Artin confirm `review_reason`, which P06 adds to the offer model.
 
 Reviewers need a pending queue and coordinators need eligible offers and open requests. Alireza and Mohammad Ali own the proposed collection reads `GET /api/offers` and `GET /api/requests`. Coordinators see approved, unexpired offers that have yet to be allocated. Institutions see only their own requests. Coordinators see open requests without private contact details. P09 checks equal quantities, type and receiving window against the chosen request. Agree on role filtering with Soroush, Artin and Mahdi before integrating. Soroush owns registration and privileged role assignment under R3. Staff accounts are pre-provisioned for the demo, so Phase 1 has no role-assignment operation.
 
