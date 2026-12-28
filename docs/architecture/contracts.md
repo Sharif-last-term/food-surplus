@@ -20,9 +20,17 @@ The [initial SQL migration](../../api/migrations/001_core.sql) creates the share
 
 The initial migration establishes identifiers and relationships. P05 adds credentials and account identity. P07 adds a table for institution profile details, one row per institution. The API must enforce role and ownership for writes. A foreign key verifies existence only.
 
+## Institution access (P07)
+
+Migration 002 adds the profile table. The session determines the institution. A missing profile returns 404. Saving the address and contact replaces the current profile. Only institutions can read or write their own profile.
+
+Both request reads enforce the same visibility. Institutions see their own history. Coordinators see only requests with no allocation and a receiving window that has not ended. The page checks `GET /api/me` and only loads the private profile for an institution. Request responses omit contact details and use `Cache-Control: no-store`. A hidden request returns 404. Each result includes `status` (initially `submitted`, then `allocated` when fully reserved) and `outstanding_portions`.
+
+The request form accepts Gregorian dates at Tehran local time (UTC+03:30 for current bookings). API clients send offset-aware timestamps. The list shows Persian calendar dates in Tehran time.
+
 ## Proposed slice interfaces for team review
 
-The routes and models exist under `api/app/features/` and answer 501 until their card ships. Registration, sign-out and the institution profile have no route or model yet; P05 and P07 add them. Use these examples as fixtures. Soroush coordinates authentication, Mohammad Ali coordinates the data contract and the owner updates the interactive API reference through FastAPI models.
+The routes and models exist under `api/app/features/` and answer 501 until their card ships. P07 implements the profile and request routes below. Real sessions, registration and sign-out depend on P05. Use these examples as fixtures. Soroush coordinates authentication, Mohammad Ali coordinates the data contract and the owner updates the interactive API reference through FastAPI models.
 
 | Card | Proposed operation | Input and observable result |
 |---|---|---|
