@@ -1,7 +1,10 @@
 "use client";
 
-import { useEffect, useState, type FormEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { api, ApiError } from "../../lib/api";
+import { summarize } from "../../lib/portions";
+import { Icon } from "../ui";
+import { showInvalidField } from "../validation";
 import styles from "./requests.module.css";
 
 type Profile = { address: string; contact: string };
@@ -15,11 +18,10 @@ type FoodRequest = {
   status: "submitted" | "allocated";
 };
 
-const tehran = new Intl.DateTimeFormat("fa-IR", {
-  timeZone: "Asia/Tehran",
-  dateStyle: "medium",
-  timeStyle: "short",
-});
+const date = new Intl.DateTimeFormat("fa-IR", { timeZone: "Asia/Tehran", dateStyle: "medium" });
+const time = new Intl.DateTimeFormat("fa-IR", { timeZone: "Asia/Tehran", timeStyle: "short" });
+const number = (value: number) => value.toLocaleString("fa-IR");
+const states = { all: "همه", submitted: "ثبت‌شده", allocated: "تخصیص‌یافته" };
 
 function message(error: unknown) {
   return error instanceof ApiError ? error.message : "ارتباط با سرور برقرار نشد. دوباره تلاش کنید.";
@@ -45,6 +47,10 @@ export default function InstitutionRequests() {
   const [data, setData] = useState<Awaited<ReturnType<typeof loadRequests>> | null>(null);
   const [error, setError] = useState("");
 
+  const [filter, setFilter] = useState("all");
+  const [saved, setSaved] = useState(false);
+  const dialog = useRef<HTMLDialogElement>(null);
+
   useEffect(() => {
     let ignore = false;
     loadRequests()
@@ -59,33 +65,154 @@ export default function InstitutionRequests() {
     };
   }, []);
 
-  if (error) return <p role="alert">{error}</p>;
-  if (!data) return <p role="status">در حال دریافت اطلاعات…</p>;
+  if (error)
+    return (
+      <div className="surface message">
+        <p role="alert">{error}</p>
+        <a href="/sign-in/">حساب کاربری</a>
+      </div>
+    );
+  if (!data)
+    return (
+      <p className="surface message" role="status">
+        در حال دریافت اطلاعات…
+      </p>
+    );
 
-  const { institution, profile, items: requests } = data;
+  const { institution, profile, items } = data;
+  const { total, remaining, allocated, percent } = summarize(items);
+  const shown = items.filter((item) => filter === "all" || item.status === filter);
   return (
-    <div className={styles.workspace}>
+    <>
+      <div className={`bar ${styles.title}`}>
+        <h1>{institution ? "درخواست‌های غذا" : "درخواست‌های باز"}</h1>
+        {institution && (
+          <button
+            className="primary"
+            onClick={() => {
+              setSaved(false);
+              dialog.current?.showModal();
+            }}
+          >
+            <Icon name="plus" />
+            درخواست جدید
+          </button>
+        )}
+      </div>
       {institution && (
         <>
           <ProfileForm profile={profile} />
-          <RequestForm onSave={(saved) => setData({ ...data, items: [saved, ...requests] })} />
+          <dialog ref={dialog} aria-labelledby="request-title">
+            <div className="bar">
+              <h2 id="request-title">درخواست جدید</h2>
+              <button className={styles.close} aria-label="بستن" onClick={() => dialog.current?.close()}>
+                ×
+              </button>
+            </div>
+            <RequestForm
+              onSave={(request) => {
+                setData({ ...data, items: [request, ...items] });
+                setFilter("all");
+                dialog.current?.close();
+                setSaved(true);
+              }}
+            />
+          </dialog>
         </>
       )}
-      <h2>{institution ? "درخواست‌های مؤسسه" : "درخواست‌های باز"}</h2>
-      {!requests.length && <p>درخواستی برای نمایش وجود ندارد.</p>}
-      {requests.map((item) => (
-        <article key={item.id}>
-          <strong>
-            {item.food_type} · {item.portions.toLocaleString("fa-IR")} پرس
-          </strong>
-          <div>نیاز باقی‌مانده: {item.outstanding_portions.toLocaleString("fa-IR")} پرس</div>
-          <div>{item.status === "allocated" ? "تخصیص‌یافته" : "ثبت‌شده"}</div>
-          <div>
-            {tehran.format(new Date(item.receive_from))} تا {tehran.format(new Date(item.receive_until))}
-          </div>
-        </article>
-      ))}
-    </div>
+      {saved && <p role="status">درخواست غذا ثبت شد.</p>}
+      <section className={`surface ${styles.totals}`} aria-label="خلاصهٔ همهٔ درخواست‌ها">
+        <div
+          className={styles.ring}
+          style={{ background: `conic-gradient(var(--accent) ${percent}%,var(--tint) 0)` }}
+        >
+          <strong aria-label={`درصد تخصیص ${number(percent)}`}>{number(percent)}٪</strong>
+        </div>
+        <div>
+          <small>کل درخواست‌ها</small>
+          <b>{number(total)}</b> پرس
+        </div>
+        <div>
+          <small>تخصیص‌یافته</small>
+          <b>{number(allocated)}</b> پرس
+        </div>
+        <div>
+          <small>نیاز باقی‌مانده</small>
+          <b>{number(remaining)}</b> پرس
+        </div>
+      </section>
+      <section
+        className={`surface ${styles.list}`}
+        aria-label={institution ? "درخواست‌های مؤسسه" : "درخواست‌های باز"}
+      >
+        <div className={`bar ${styles.tools}`}>
+          {institution && (
+            <div className="segments" role="group" aria-label="وضعیت درخواست">
+              {Object.entries(states).map(([key, title]) => (
+                <button key={key} aria-pressed={key === filter} onClick={() => setFilter(key)}>
+                  {title}
+                </button>
+              ))}
+            </div>
+          )}
+          <small>
+            <Icon name="clock" />
+            به وقت تهران
+          </small>
+        </div>
+        <div aria-live="polite">
+          {shown.length ? (
+            <>
+              <div className={styles.head} aria-hidden="true">
+                <span>نوع غذا</span>
+                <span>بازهٔ دریافت</span>
+                <span>میزان تخصیص</span>
+                <span>وضعیت</span>
+              </div>
+              {shown.map((item) => (
+                <RequestRow key={item.id} item={item} />
+              ))}
+            </>
+          ) : (
+            <p className={styles.empty}>
+              {items.length
+                ? "درخواستی با این وضعیت پیدا نشد."
+                : institution
+                  ? "برای ثبت اولین درخواست، «درخواست جدید» را انتخاب کنید."
+                  : "درخواست بازی وجود ندارد."}
+            </p>
+          )}
+        </div>
+      </section>
+    </>
+  );
+}
+
+function RequestRow({ item }: { item: FoodRequest }) {
+  const start = new Date(item.receive_from);
+  const end = new Date(item.receive_until);
+  const filled = item.portions - item.outstanding_portions;
+  return (
+    <article className={styles.row}>
+      <strong>
+        <Icon name="bowl" />
+        <bdi>{item.food_type}</bdi>
+      </strong>
+      <div>
+        {date.format(start)}
+        <small>
+          {time.format(start)} تا {date.format(start) !== date.format(end) && date.format(end) + "، "}
+          {time.format(end)}
+        </small>
+      </div>
+      <div>
+        <span>
+          {number(filled)} از {number(item.portions)} پرس
+        </span>
+        <small>نیاز باقی‌مانده: {number(item.outstanding_portions)} پرس</small>
+      </div>
+      <span className={item.status === "submitted" ? "badge pending" : "badge"}>{states[item.status]}</span>
+    </article>
   );
 }
 
@@ -121,9 +248,17 @@ function SaveForm({
   }
 
   return (
-    <form name={name} onSubmit={submit}>
+    <form
+      className={styles.form}
+      name={name}
+      onInvalid={(event) => showInvalidField(event, setError)}
+      onInput={() => setError("")}
+      onSubmit={submit}
+    >
       <fieldset disabled={busy}>{children}</fieldset>
-      <button disabled={busy}>{label}</button>
+      <button className="primary" disabled={busy}>
+        {busy ? "در حال ذخیره…" : label}
+      </button>
       {error && <p role="alert">{error}</p>}
       {notice && <p role="status">{notice}</p>}
     </form>
@@ -132,7 +267,7 @@ function SaveForm({
 
 function ProfileForm({ profile }: { profile: Profile | null }) {
   return (
-    <details open={!profile}>
+    <details className={styles.profile} open={!profile}>
       <summary>اطلاعات مؤسسه</summary>
       <SaveForm
         name="profile"
@@ -159,47 +294,44 @@ function ProfileForm({ profile }: { profile: Profile | null }) {
 
 function RequestForm({ onSave }: { onSave: (request: FoodRequest) => void }) {
   return (
-    <>
-      <h2>درخواست جدید</h2>
-      <SaveForm
-        name="request"
-        label="ثبت درخواست"
-        save={async (data) => {
-          const { receive_from, receive_until } = data;
-          if (receive_until <= receive_from) {
-            throw new ApiError(422, "پایان بازه باید بعد از شروع آن باشد.");
-          }
-          // shortcut: Tehran is UTC+03:30 for current bookings, revisit if Iran changes its clock rules.
-          const saved = await api<FoodRequest>("/requests", {
-            ...data,
-            receive_from: receive_from + "+03:30",
-            receive_until: receive_until + "+03:30",
-          });
-          if (!saved) throw new Error();
-          onSave(saved);
-          return "درخواست غذا ثبت شد.";
-        }}
-      >
+    <SaveForm
+      name="request"
+      label="ثبت درخواست"
+      save={async (data) => {
+        const { receive_from, receive_until } = data;
+        if (receive_until <= receive_from) {
+          throw new ApiError(422, "پایان بازه باید بعد از شروع آن باشد.");
+        }
+        // shortcut: Tehran is UTC+03:30 for current bookings, revisit if Iran changes its clock rules.
+        const saved = await api<FoodRequest>("/requests", {
+          ...data,
+          receive_from: receive_from + "+03:30",
+          receive_until: receive_until + "+03:30",
+        });
+        if (!saved) throw new Error();
+        onSave(saved);
+        return "";
+      }}
+    >
+      <label>
+        نوع غذا
+        <input name="food_type" required maxLength={500} />
+      </label>
+      <label>
+        تعداد پرس
+        <input name="portions" inputMode="numeric" pattern="[0-9۰-۹٠-٩]+" required />
+      </label>
+      <fieldset>
+        <legend>بازه دریافت به وقت تهران (تاریخ میلادی)</legend>
         <label>
-          نوع غذا
-          <input name="food_type" required maxLength={500} />
+          شروع
+          <input type="datetime-local" dir="ltr" name="receive_from" required />
         </label>
         <label>
-          تعداد پرس
-          <input name="portions" inputMode="numeric" pattern="[0-9۰-۹٠-٩]+" required />
+          پایان
+          <input type="datetime-local" dir="ltr" name="receive_until" required />
         </label>
-        <fieldset>
-          <legend>بازه دریافت به وقت تهران (تاریخ میلادی)</legend>
-          <label>
-            شروع
-            <input type="datetime-local" name="receive_from" required />
-          </label>
-          <label>
-            پایان
-            <input type="datetime-local" name="receive_until" required />
-          </label>
-        </fieldset>
-      </SaveForm>
-    </>
+      </fieldset>
+    </SaveForm>
   );
 }

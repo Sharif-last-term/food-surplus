@@ -62,7 +62,7 @@ Routes, models and page already exist, except registration and sign-out (P05) an
 2. Add a migration if the data changes.
 3. Put decisions in `rules.py` and test them without a database.
 4. Fill in `service.py`.
-5. Build the page with `api()` from `web/lib/api.ts`.
+5. Build the page with `api()` from `web/lib/api.ts` and follow the [Shabnam frontend guide](frontend.md). Reuse the shared styles and components in `web/app/style.css` and `web/app/ui.tsx`. Keep page-specific layout in a CSS module beside the page.
 
 A rule and its use look like this:
 

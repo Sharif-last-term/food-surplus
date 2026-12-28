@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
+import AccountForm from "./sign-in/account-form";
 import { api } from "../lib/api";
 
 type Status = "checking" | "ready" | "offline";
@@ -29,22 +31,26 @@ export default function Home() {
   }, []);
 
   return (
-    <main>
-      <section>
-        <p className="label">وضعیت سرویس</p>
-        <h1 className={`status ${status}`} role="status">
-          {message[status]}
-        </h1>
-        <p>
-          {status === "offline"
-            ? "اتصال API و PostgreSQL را بررسی کنید و دوباره تلاش کنید."
-            : "این صفحه اتصال برنامه وب به پایگاه داده را از مسیر API بررسی می‌کند."}
-        </p>
-        <button disabled={status === "checking"} onClick={check}>
-          بررسی دوباره
-        </button>
-      </section>
-      <a href="/docs">مستندات API ↖</a>
-    </main>
+    <div className="home">
+      <AccountForm />
+      <footer>
+        <div>
+          <span className={`status ${status}`} role="status">
+            {message[status]}
+          </span>
+          <button disabled={status === "checking"} onClick={check}>
+            بررسی دوباره
+          </button>
+        </div>
+        <nav aria-label="منوی اصلی">
+          <Link href="/offers/">پیشنهادهای اهدا</Link>
+          <Link href="/requests/">درخواست‌های غذا</Link>
+          <Link href="/reviews/">بررسی غذا</Link>
+          <Link href="/allocations/">تخصیص</Link>
+          <Link href="/sign-in/">حساب کاربری</Link>
+          <a href="/docs">مستندات API</a>
+        </nav>
+      </footer>
+    </div>
   );
 }
