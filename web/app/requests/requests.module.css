@@ -1,0 +1,54 @@
+.workspace {
+  overflow-wrap: anywhere;
+}
+.workspace details,
+.workspace article {
+  padding-block: 1rem;
+  border-block-end: 1px solid #aebeb2;
+}
+.workspace summary {
+  font-weight: bold;
+  cursor: pointer;
+}
+.workspace form,
+.workspace fieldset {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  padding: 0;
+  margin: 0;
+  border: none;
+  min-inline-size: 0;
+}
+.workspace form {
+  margin-block-start: 1rem;
+}
+.workspace fieldset {
+  grid-column: 1 / -1;
+}
+.workspace legend {
+  margin-block-end: 0.6rem;
+}
+.workspace input {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  margin-block-start: 0.3rem;
+  padding: 0.6rem;
+  border: 1px solid #667d71;
+  border-radius: 0.4rem;
+  font: inherit;
+  color: inherit;
+}
+.workspace button {
+  margin: 0;
+  justify-self: start;
+}
+.workspace [role="alert"] {
+  color: #962e12;
+}
+.workspace form p {
+  grid-column: 1 / -1;
+  margin: 0;
+}
