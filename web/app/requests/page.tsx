@@ -1,11 +1,12 @@
+import InstitutionRequests from "./institution-requests";
+
 export const metadata = { title: "درخواست‌های غذا · هماهنگی غذای مازاد" };
 
 export default function RequestsPage() {
   return (
     <main>
       <h1>درخواست‌های غذا</h1>
-      <p>مؤسسه‌ها نیاز خود را ثبت می‌کنند و مقدار تأمین‌نشده را پیگیری می‌کنند.</p>
-      <p>این صفحه هنوز آماده نیست و در کارت P07 تحویل می‌شود.</p>
+      <InstitutionRequests />
     </main>
   );
 }
