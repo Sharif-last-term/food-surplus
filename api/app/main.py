@@ -2,6 +2,7 @@ from pathlib import Path
 
 import psycopg
 from fastapi import FastAPI, HTTPException, Request, Response
+from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 
@@ -17,6 +18,12 @@ app = FastAPI(title="Surplus Food Coordination")
 
 for router in (accounts, offers, requests, reviews, allocations):
     app.include_router(router, prefix="/api")
+
+
+@app.exception_handler(RequestValidationError)
+def invalid_input(_: Request, error: RequestValidationError):
+    # FastAPI's default validation response includes submitted values, including passwords.
+    return JSONResponse({"detail": "اطلاعات واردشده معتبر نیست."}, 422)
 
 
 @app.exception_handler(AppError)

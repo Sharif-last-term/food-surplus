@@ -10,7 +10,7 @@ from app.features.requests.models import FoodRequest
 from app.main import app
 
 client = TestClient(app)
-PUBLIC = {("get", "/api/health"), ("post", "/api/sessions")}
+PUBLIC = {("post", "/api/accounts"), ("get", "/api/health"), ("post", "/api/sessions")}
 PROTECTED = sorted(
     {(method, path) for path, operations in app.openapi()["paths"].items() for method in operations} - PUBLIC
 )

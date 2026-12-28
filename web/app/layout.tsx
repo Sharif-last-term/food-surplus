@@ -10,7 +10,7 @@ const pages = [
   ["/requests/", "درخواست‌های غذا"],
   ["/reviews/", "بررسی غذا"],
   ["/allocations/", "تخصیص"],
-  ["/sign-in/", "ورود"],
+  ["/sign-in/", "حساب کاربری"],
 ];
 
 export default function Layout({ children }: { children: ReactNode }) {
