@@ -2,7 +2,7 @@
 
 ## Continuous work in Phase 1
 
-Mohammad Ali coordinates automated checks and reviews database changes. Artin owns deployment. Every author tests their own change. Record the revision, environment, reviewer, actual result and evidence on the [board](../process/board.md).
+Mohammad Ali coordinates automated checks and reviews database changes. Artin owns deployment. Contributors coordinate testing and record who ran each check. Record the revision, environment, reviewer, actual result and evidence on the [board](../process/board.md).
 
 For P03, build the web client, apply migrations to an isolated test database and run the API tests and the web format, type and build checks. Demonstrate that a deliberate failing test stops packaging and that the corrected build passes. For P04, verify the deployed page and database connection from outside the team network. Use synthetic data for demonstrations.
 
@@ -40,7 +40,7 @@ For a failed pre-merge check, the author fixes the problem and reruns the check.
 
 - [ ] P03 — A failed local release check and its passing rerun
 - [ ] P04 — TA access, protected main, hosted CI failure and recovery, automated deployment run, revision and public URL accessible to TAs
-- [ ] P11 — A1–A5 results for an identified revision and links to any fixes
+- [ ] P11 — [Public feature checks](../architecture/proof.md) for an identified revision, plus links to fixes and reruns
 - [ ] P12 — Several deployments across the phase linked to their issues and reviewers
 
 [Architecture proof](../architecture/proof.md) · [Documentation](../README.md)

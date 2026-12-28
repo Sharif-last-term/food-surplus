@@ -16,9 +16,9 @@ The [initial SQL migration](../../api/migrations/001_core.sql) creates the share
 | offers | A donor owns many offers | Positive portions and a pickup deadline after preparation |
 | requests | An institution owns many requests | Positive portions and an ordered receiving window |
 | reviews | An offer has zero or one decision | Missing means pending. Rejection needs a reason. |
-| allocations | Connects an offer, request and coordinator | Positive portions. P09 enforces balances inside a transaction. |
+| allocations | Connects an offer, request and coordinator | Positive portions. P09 will add separate unique constraints on offer_id and request_id in a new migration and enforce exact matches in a transaction. |
 
-The initial migration establishes identifiers and relationships. P05 adds credentials and account identity. P07 adds a table for institution profile details, one row per institution. The API must enforce role and ownership for writes. A foreign key verifies existence only.
+The initial migration establishes identifiers and relationships. P05 adds credentials and account identity. P07 adds a table for institution profile details, one row per institution. The API must enforce role and record access for reads and writes. A foreign key verifies existence only.
 
 ## Proposed slice interfaces for team review
 
@@ -29,24 +29,24 @@ The routes and models exist under `api/app/features/` and answer 501 until their
 | P05 | `POST /api/accounts` | Send email, password, display name and role. Accept only `donor` or `institution` and return the new ID and role. A repeated email yields 409. |
 | P05 | `POST /api/sessions`, `GET /api/me` | Sign in and return the authenticated ID and role. Derive ownership on the server. |
 | P05 | `POST /api/sign-out` | Send an empty object. End the session on the server, clear the cookie and return 204. |
-| P06 | `POST /api/offers`, `GET /api/offers/{id}` | Submit the offer below. Return it with its ID, review state, remaining portions and `review_reason`. The reason is null unless the reviewer gave one. |
-| P07 | `POST /api/requests`, `GET /api/requests/{id}` | Send food type, portions, receive_from and receive_until. Return them with the ID and outstanding portions. |
+| P06 | `POST /api/offers`, `GET /api/offers/{id}` | Submit the offer below. A retry of the same submission returns the original offer. Include the ID, review state, remaining portions and `review_reason`. The reason is null unless the reviewer gave one. |
+| P07 | `POST /api/requests`, `GET /api/requests/{id}` | Send food type, portions, receive_from and receive_until. Return them with the ID, status and outstanding portions. A new request is `submitted` with its full amount outstanding. |
 | P07 | `POST /api/institution`, `GET /api/institution` | Save or replace the signed-in institution's address and contact, then return them. The name is the account's display name. |
 | P08 | `POST /api/offers/{id}/review` | Submit an approved or rejected decision. Store the reviewer and time. Require a reason on rejection. |
-| P09 | `POST /api/allocations` | Send offer_id, request_id and portions. Return the allocation ID and both new balances. |
+| P09 | `POST /api/allocations` | Send offer_id, request_id and portions. Accept only the full quantity of both records. Return the allocation ID and two zero balances. |
 
 Mohammad Ali (Architecture Owner) accepted the registration and institution profile operations on 25 December 2026. Soroush still confirms registration as the P05 owner. The other operations remain proposals.
 
 Sign-out and `review_reason` were proposed on 26 December 2026 and are not in the code yet. Soroush confirms sign-out. Alireza and Artin confirm `review_reason`, which P06 adds to the offer model.
 
-Reviewers need a pending queue and coordinators need eligible offers and open requests. Alireza and Mohammad Ali own the proposed collection reads `GET /api/offers` and `GET /api/requests`. The offer list gives a coordinator approved, unexpired offers with portions left; P09 checks type and receiving window against the chosen request. Agree on role filtering with Soroush, Artin and Mahdi before integrating. Soroush owns registration and privileged role assignment under R3. Staff accounts are pre-provisioned for the demo, so Phase 1 has no role-assignment operation.
+Reviewers need a pending queue and coordinators need eligible offers and open requests. Alireza and Mohammad Ali own the proposed collection reads `GET /api/offers` and `GET /api/requests`. Coordinators see approved, unexpired offers that have yet to be allocated. Institutions see only their own requests. Coordinators see open requests without private contact details. P09 checks equal quantities, type and receiving window against the chosen request. Agree on role filtering with Soroush, Artin and Mahdi before integrating. Soroush owns registration and privileged role assignment under R3. Staff accounts are pre-provisioned for the demo, so Phase 1 has no role-assignment operation.
 
 Example offer for a synthetic clock set to 1 January 2027 at 09:00 UTC
 
 ```json
 {
   "food_type": "rice",
-  "portions": 30,
+  "portions": 20,
   "prepared_at": "2027-01-01T08:30:00Z",
   "pickup_deadline": "2027-01-01T12:00:00Z",
   "storage": "Sealed containers",
@@ -54,18 +54,18 @@ Example offer for a synthetic clock set to 1 January 2027 at 09:00 UTC
 }
 ```
 
-Pair it with a request for 20 portions of rice from 10:00 to 11:00 UTC. An approved allocation of 20 leaves 10 available and zero outstanding. Use relative times for live demos. Compare times in UTC and display Tehran time.
+Pair it with a request for 20 portions of rice from 10:00 to 11:00 UTC. An approved allocation of 20 leaves zero available and zero outstanding. Use relative times for live demos. Compare times in UTC and display Tehran time.
 
 Fields added in the response after submitting the offer, before P08 review
 
 ```json
-{"id": 41, "review_state": "pending", "review_reason": null, "remaining_portions": 30}
+{"id": 41, "review_state": "pending", "review_reason": null, "remaining_portions": 20}
 ```
 
 Example response after P09 allocates 20 portions to request 52
 
 ```json
-{"id": 63, "offer_id": 41, "request_id": 52, "portions": 20, "remaining_portions": 10, "outstanding_portions": 0}
+{"id": 63, "offer_id": 41, "request_id": 52, "portions": 20, "remaining_portions": 0, "outstanding_portions": 0}
 ```
 
-Use 401 for a missing session, 403 for a role that may not perform the operation, 404 for a record that is missing or that the account may not see, 409 for conflicting state and 422 for invalid input. P09 must lock the offer and request and recheck availability and time. The [proof scenarios](proof.md) specify expected outcomes. Record TA decisions on [R1–R3](../product/vision.md) before treating the proposed business rules as final.
+Use 401 for a missing session, 403 for a role that may not perform the operation, 404 for a record that is missing or that the account may not see, 409 for conflicting state and 422 for invalid input. P09 locks the offer then the request and rechecks approval, availability, equal quantities, type and time. The [proof scenarios](proof.md) specify expected outcomes. Record TA decisions on [R1–R3](../product/vision.md) before treating the proposed business rules as final.

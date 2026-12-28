@@ -18,7 +18,7 @@ Everyone, including the three leads, delivers a feature slice and reviews others
 
 | Milestone (GitHub) | Due | Release tag | Exit |
 |---|---|---|---|
-| Phase 1 · Lean DAD | 1 January 2027 | `v0.1.0` | [Deliverables](docs/README.md) and proof scenarios A1–A5 on the server |
+| Phase 1 · Lean DAD | 1 January 2027 | `v0.1.0` | [Course deliverables](docs/README.md) and [one working feature on a public build](docs/architecture/proof.md) |
 | Phase 2 · CD Lean | 8 February 2027 | `v1.0.0` | Released product accepted by the teaching assistants |
 
 Every issue belongs to one milestone. Tag the released commit on `main`.
@@ -46,15 +46,17 @@ Branch from the latest `integration`. Keep branches short: merge within two or t
 ## Commits
 
 - One logical change per commit. Write the message however you like.
-- Commit with your own account. It is how the teaching assistants see your work. Never commit for a teammate.
+- Anyone on the team may commit, push or open a pull request for a teammate. If they already made the commits, push those commits with their authorship intact.
+- When committing a teammate's work, use `git commit --author="Name <email>"` with their chosen Git identity. Keep your own committer identity and push with your own account. No account sharing is needed.
+- For shared work, credit the other contributors with `Co-authored-by: Name <email>` trailers. Describe who did what in the pull request so reviewers can trace contributions even when someone else submits it.
 
 ## Pull requests
 
 1. Run `./scripts/check`.
 2. Open a pull request into `integration`. Give it a short, clear title. Fill in the template and link the issue.
 3. The assigned reviewer reproduces the acceptance criteria. If they are unavailable, another non-author does. Reply within one day.
-4. The author fixes findings. The reviewer approves. GitHub also lets you merge your own pull request once `check` passes, but a teammate's review is strongly recommended.
-5. **Squash merge** into `integration`, so one card reads as one commit.
+4. The contributors fix findings. A teammate who did not author the work verifies the result. Record the review even if GitHub allows a merge without it.
+5. **Squash merge** into `integration`, so one card reads as one commit. Check the final author and commit message before merging. Preserve contributor credit in the squash message with human co-author trailers where needed.
 6. Release: a pull request from `integration` to `main`, merged with a **merge commit**, then tag it.
 
 Keep a pull request under about 400 changed lines, not counting lock files.
@@ -84,6 +86,6 @@ Target settings, set by a repository admin. [CI/CD](docs/operations/ci-cd.md#bra
 | Default branch | `integration` |
 | Protect `main` and `integration` | Require a pull request and the `check` status check. Approval is recommended, not required. Block force pushes and deletion |
 | Merge methods | Allow squash and merge commits. Disable rebase merging |
-| Squash commit message | Pull request title |
+| Squash commit message | Pull request title plus any contributor trailers |
 | Access | All five members with write access; teaching assistants with read access or higher |
 | Milestones and labels | The two milestones above; labels `card`, `bug`, `blocked` |
