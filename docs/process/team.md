@@ -40,15 +40,15 @@ Nobody approves their own work. The reviewer above checks it, except P13, which 
 
 Soroush fills in this table during P01. Mohammad Ali verifies all five entries.
 
-Times are in Tehran time. Entries marked **Proposed** are awaiting confirmation from the member.
+Times are in Tehran time.
 
-| Member       | Availability                         |
-| ------------ | ------------------------------------ |
-| Soroush      | Morning and afternoon                |
-| Alireza      | **Proposed:** Tuesday, 10:00–12:00   |
-| Mohammad Ali | Thursday evening                     |
-| Artin        | **Proposed:** Wednesday, 14:00–16:00 |
-| Mahdi        | **Proposed:** Thursday, 15:00–17:00  |
+| Member       | Availability           |
+| ------------ | ---------------------- |
+| Soroush      | Morning and afternoon  |
+| Alireza      | Tuesday, 10:00–12:00   |
+| Mohammad Ali | Thursday evening       |
+| Artin        | Wednesday, 14:00–16:00 |
+| Mahdi        | Thursday, 15:00–17:00  |
 
 ## Vertical slice ownership
 
