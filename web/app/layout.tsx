@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import "@fontsource-variable/vazirmatn";
 import "./style.css";
 
 export const metadata = { title: "هماهنگی غذای مازاد" };

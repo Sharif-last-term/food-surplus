@@ -1,6 +1,6 @@
-from typing import Literal
+from typing import Literal, Self
 
-from pydantic import AwareDatetime, BaseModel
+from pydantic import AwareDatetime, BaseModel, model_validator
 
 from app.fields import Portions, Text
 
@@ -12,6 +12,12 @@ class OfferInput(BaseModel):
     pickup_deadline: AwareDatetime
     storage: Text
     location: Text
+
+    @model_validator(mode="after")
+    def deadline_follows_preparation(self) -> Self:
+        if self.pickup_deadline <= self.prepared_at:
+            raise ValueError("The pickup deadline must be after the preparation time")
+        return self
 
 
 class Offer(OfferInput):
