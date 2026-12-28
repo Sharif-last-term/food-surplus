@@ -1,0 +1,35 @@
+.account {
+  max-inline-size: 26rem;
+  margin-inline: auto;
+}
+.account fieldset {
+  display: grid;
+  gap: 0.9rem;
+  border: none;
+  padding: 0;
+  margin: 0;
+  min-inline-size: 0;
+}
+.account input,
+.account select {
+  display: block;
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-inline-size: 0;
+  padding: 0.6rem;
+  border: 1px solid #667d71;
+  border-radius: 0.4rem;
+  color: inherit;
+  font: inherit;
+}
+.account button {
+  margin: 0;
+}
+.account button[type="button"] {
+  background: transparent;
+  color: inherit;
+  text-decoration: underline;
+}
+.account [role="alert"] {
+  color: #962e12;
+}
