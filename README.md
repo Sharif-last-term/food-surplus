@@ -2,7 +2,7 @@
 
 A five-person course project connecting food donors, recipient institutions, food reviewers and coordinators. The website is in Persian.
 
-Today the app checks web → FastAPI → PostgreSQL and has a scaffolded page and API for each feature. Cards P05–P09 fill them in.
+Today the app checks web → FastAPI → PostgreSQL and has a scaffolded page and API for each feature. The [Phase 1 plan](docs/README.md) prioritizes a public registration and sign-in demo. P06–P10 cover the wider food workflow.
 
 ## First run
 

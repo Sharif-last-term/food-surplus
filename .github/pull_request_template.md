@@ -1,5 +1,7 @@
 **Card:** P## · outcome
-**Reviewer:** name (not the author)
+**Reviewer:** name (independent of the work)
+
+**Contributions:** Who did what? If someone submitted for a teammate, identify the original author and preserve credit when squashing.
 
 ## What changed
 

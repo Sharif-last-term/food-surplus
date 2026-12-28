@@ -1,39 +1,36 @@
-# Proven Architecture
+# Proven architecture
 
-## Status and design decision
+## Phase 1 demonstration
 
-The proposed design serves the Next.js export and FastAPI from one process. A health request checks PostgreSQL connectivity. P11 requires the full four-role scenario on an internet-accessible build. The following responsibilities describe the target for P05–P10.
+P04 establishes external HTTPS access and checks the web page, FastAPI and PostgreSQL. P05 supplies the proposed working feature. P11 verifies it on the deployed revision. The health endpoint alone proves only connectivity.
 
-| Component | Responsibility | Rationale |
-|---|---|---|
-| Next.js with React | Role-specific forms, errors and refreshed status views | All roles share one interface. |
-| FastAPI | Sign-in, authorization, validation, review decisions and allocation | Direct API calls follow the same rules as the web interface. |
-| PostgreSQL | Users, offers, requests, reviews and allocations | A transaction commits or cancels the effect on both balances together. |
+Use a new synthetic account on an identified build. Run the following checks from outside the team network.
 
-The browser accesses the web app and API only. For interactive features the server must take identity from an authenticated session and verify ownership and roles independently of browser input. Database credentials stay on the server.
+| Check | Expected result |
+|---|---|
+| Register a donor or institution through the Persian web page. | FastAPI creates one PostgreSQL account. Submitting the same email again returns 409 and creates no second account. |
+| Sign in, reload and request the current account. | The session identifies the same account and role. |
+| Sign out and retry the protected read using the old session. | The server returns 401. Signing in again restores access to the persisted account. |
+| Attempt to register with a staff role. | The server refuses the request and creates no privileged account. |
 
-The [code structure](overview.md) shows how these parts are organized, and the [contracts](contracts.md) define each operation.
+Record URL, revision, time, tester, expected and actual results, reviewer and evidence links on [P11](https://github.com/Sharif-last-term/food-surplus/issues/13). Redact credentials and cookies. Link defects and reruns. Record whether the milestone was met after verification. If the team substitutes another working feature, document its success, failure and persistence checks before the demonstration.
 
-## Data and invariants
+## Full workflow scenarios
 
-- Each offer belongs to a donor and each request to an institution. Offers start pending and a reviewer approves or rejects them. Store reviewer ID, time and a reason on rejection.
-- An allocation records offer, request, coordinator, meal count and timestamp. Each balance equals its original amount minus its recorded allocations. Track review status separately from fulfillment.
-- To allocate, check the coordinator's role. In one transaction, lock the offer row first and the request row second. After obtaining both locks, recheck balances, approval, type and timing.
-- Under R2, the later of now and the receiving start must precede both the receiving end and the pickup deadline. Compare server timestamps in UTC.
-- If every check passes, insert one allocation. Otherwise commit no changes and show the reason.
-
-## Proof scenarios for P11
-
-Use independent synthetic fixtures for each row. Set times relative to the test run. By default, the receiving window opens in one hour, closes in two hours and pickup expires in three hours.
+Keep A1–A5 for P06–P10 as their features become available. They are additional evidence for Phase 1. Use independent synthetic fixtures, with receiving open in one hour, closing in two hours and pickup expiring in three hours unless stated otherwise.
 
 | ID | Action | Expected result and evidence |
 |---|---|---|
-| A1 | Use four accounts to offer 30 meals, request 20, approve and allocate 20. Sign in again. | Views show 10 left and zero outstanding. Capture both views and the allocation ID. |
+| A1 | Submit a 20-meal donation, retry the same submission, request 20, approve and allocate. Sign in again. | One offer and one allocation persist. Both balances are zero. Capture both views and the allocation ID. |
 | A2 | Submit an offer anonymously. As a donor, attempt approval and access another donor's record. | Deny all three requests with 401, 403 and 404 in that order. Attach API test results. |
 | A3 | Attempt allocation against one pending and one rejected offer. | Neither creates an allocation. Capture test results and the rejection reason. |
-| A4 | Open a valid offer and submit at the exact cutoff. Separately test mismatched types and non-overlapping windows. | All three fail with unchanged balances. Record timestamps and results. |
-| A5 | Two coordinators simultaneously request 20 each from one 30-meal offer for separate requests. | Exactly one 20-meal allocation succeeds. Ten remain. Record both responses and the stored total. |
+| A4 | Try the exact cutoff, mismatched types, non-overlapping windows and unequal quantities in both directions. | Each attempt fails without changing either balance. Record timestamps and results. |
+| A5 | Race two coordinators matching one 20-meal offer to two separate 20-meal requests. Repeat with two offers and one request. | In each race one succeeds, one conflicts and exactly one allocation persists. The unmatched record retains 20. Record both responses and the stored result. |
 
-**Recording results.** For each scenario in P11, record revision, environment URL, timestamp, tester, actual result and evidence link. Link failing issues and reruns. Keep the milestone open until passing results are recorded.
+## Allocation integrity
+
+P09 takes the coordinator from the session. In one transaction, lock the offer first and the request second. Recheck human approval, availability, equal quantities, food type and timing after both locks. Under proposed R2, the later of now and the receiving start must precede both the receiving end and the pickup deadline. Compare instants in UTC.
+
+Insert one allocation for the full quantity or roll back. Derive balances from the allocation. Test a failed write and both races on real PostgreSQL. The [contracts](contracts.md) describe the planned constraints and response fields.
 
 [Work items](../process/work-items.md) · [Documentation](../README.md)
