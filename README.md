@@ -16,7 +16,7 @@ cd food-surplus
 ./scripts/dev
 ```
 
-Open http://127.0.0.1:8000 and expect **همه سرویس‌ها متصل‌اند** (all services connected). The API reference is at `/docs`.
+Open http://127.0.0.1:8000 for registration and sign-in. The footer should show **همه سرویس‌ها متصل‌اند** (all services connected). The API reference is at `/docs`.
 
 Without Docker, run PostgreSQL 15 yourself, create two databases and set `DATABASE_URL` and `TEST_DATABASE_URL`.
 
@@ -26,6 +26,7 @@ Without Docker, run PostgreSQL 15 yourself, create two databases and set `DATABA
 |---|---|
 | Team process: tasks, branches, commits, reviews | [CONTRIBUTING.md](CONTRIBUTING.md) |
 | Phase 1 plan, board and deliverables | [docs/](docs/README.md) |
+| Shabnam interface and shared styles | [Frontend guide](docs/architecture/frontend.md) |
 | Code structure and where to put things | [docs/architecture/overview.md](docs/architecture/overview.md) |
 | API and data contracts | [docs/architecture/contracts.md](docs/architecture/contracts.md) |
 | Decisions | [docs/adr/](docs/adr/) |
