@@ -49,3 +49,5 @@ jobs:
     if: github.event_name == 'push' && github.ref == 'refs/heads/integration'
     needs: check
     uses: ./.github/workflows/deploy-staging.yml
+    secrets:
+      STAGING_SSH_KEY: ${{ secrets.STAGING_SSH_KEY }}
