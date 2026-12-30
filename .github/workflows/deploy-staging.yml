@@ -2,6 +2,9 @@ name: Deploy Staging
 
 on:
   workflow_call:
+    secrets:
+      STAGING_SSH_KEY:
+        required: true
 
 concurrency:
   group: staging-deploy
@@ -27,6 +30,10 @@ jobs:
           STAGING_USER: ${{ vars.STAGING_USER }}
           STAGING_KNOWN_HOSTS: ${{ vars.STAGING_KNOWN_HOSTS }}
         run: |
+          if [[ -z "$SSH_PRIVATE_KEY" ]]; then
+            echo "Configure STAGING_SSH_KEY in the staging environment." >&2
+            exit 1
+          fi
           umask 077
           ssh_dir=$(mktemp -d)
           trap 'rm -rf "$ssh_dir"' EXIT
