@@ -1,0 +1,61 @@
+name: food-surplus-staging
+
+services:
+  db:
+    image: postgres:15-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: food_surplus
+      POSTGRES_USER: food_surplus
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set a staging database password}
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "food_surplus"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  app:
+    image: food-surplus-staging:${APP_RELEASE:?Set the release identifier}
+    build:
+      context: ./releases/${APP_RELEASE}
+      dockerfile: ../../Dockerfile
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://food_surplus:${POSTGRES_PASSWORD}@db:5432/food_surplus
+    healthcheck:
+      test: ["CMD", ".venv/bin/python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/api/health', timeout=3).close()"]
+      interval: 3s
+      timeout: 5s
+      retries: 20
+
+  proxy:
+    image: nginx:stable-alpine
+    restart: unless-stopped
+    depends_on:
+      app:
+        condition: service_healthy
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      STAGING_DOMAIN: ${STAGING_DOMAIN:?Set the staging DNS name}
+      APP_REVISION: ${APP_REVISION:?Set the release revision}
+      APP_RELEASE: ${APP_RELEASE}
+      NGINX_ENVSUBST_FILTER: "^(STAGING_DOMAIN|APP_REVISION)$$"
+    volumes:
+      - ./deploy/nginx/default.conf.template:/etc/nginx/templates/default.conf.template:ro
+      - /etc/letsencrypt:/etc/letsencrypt:ro
+      - /var/www/certbot:/var/www/certbot:ro
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--no-check-certificate", "-O", "/dev/null", "https://127.0.0.1/api/health"]
+      interval: 3s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  pg_data:

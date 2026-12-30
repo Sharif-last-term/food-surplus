@@ -36,7 +36,16 @@ jobs:
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
       # release runs every check first, then packages the tested build.
       - run: ./scripts/release
+      - run: sha256sum surplus.tar.gz > surplus.tar.gz.sha256
+        working-directory: dist
       - uses: actions/upload-artifact@v7
         with:
           name: surplus
-          path: dist/surplus.tar.gz
+          path: |
+            dist/surplus.tar.gz
+            dist/surplus.tar.gz.sha256
+
+  deploy-staging:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/integration'
+    needs: check
+    uses: ./.github/workflows/deploy-staging.yml

@@ -1,0 +1,47 @@
+name: Deploy Staging
+
+on:
+  workflow_call:
+
+concurrency:
+  group: staging-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: staging
+      url: ${{ steps.smoke.outputs.url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v7
+        with:
+          name: surplus
+          path: dist
+      - name: Deploy the checked release over SSH
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.STAGING_SSH_KEY }}
+          STAGING_HOST: ${{ vars.STAGING_HOST }}
+          STAGING_USER: ${{ vars.STAGING_USER }}
+          STAGING_KNOWN_HOSTS: ${{ vars.STAGING_KNOWN_HOSTS }}
+        run: |
+          umask 077
+          ssh_dir=$(mktemp -d)
+          trap 'rm -rf "$ssh_dir"' EXIT
+          printf '%s\n' "$SSH_PRIVATE_KEY" > "$ssh_dir/key"
+          printf '%s\n' "$STAGING_KNOWN_HOSTS" > "$ssh_dir/known_hosts"
+          cd dist
+          sha256sum --check surplus.tar.gz.sha256
+          read -r checksum _ < surplus.tar.gz.sha256
+          ssh -F /dev/null -i "$ssh_dir/key" -o BatchMode=yes -o IdentitiesOnly=yes \
+            -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$ssh_dir/known_hosts" -o ConnectTimeout=15 \
+            "$STAGING_USER@$STAGING_HOST" "deploy $GITHUB_SHA $checksum" < surplus.tar.gz
+      - name: Verify the public deployment
+        id: smoke
+        env:
+          STAGING_URL: ${{ vars.STAGING_URL }}
+        run: |
+          ./scripts/smoke-staging.sh "$STAGING_URL" "$GITHUB_SHA"
+          printf 'url=%s\n' "$STAGING_URL" >> "$GITHUB_OUTPUT"

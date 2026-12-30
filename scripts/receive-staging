@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+if [[ ${SSH_ORIGINAL_COMMAND:-} =~ ^deploy\ ([[:xdigit:]]{40})\ ([[:xdigit:]]{64})$ ]]; then
+    exec sudo -n /opt/food-surplus-staging/scripts/deploy-staging "${BASH_REMATCH[1]}" "${BASH_REMATCH[2]}"
+fi
+
+echo 'Expected a deploy command with the revision and SHA-256 checksum.' >&2
+exit 1
