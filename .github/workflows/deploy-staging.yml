@@ -1,10 +1,7 @@
 name: Deploy Staging
 
 on:
-  push:
-    branches:
-      - integration
-  workflow_dispatch:
+  workflow_call:
 
 concurrency:
   group: staging-deploy
@@ -13,44 +10,38 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     environment:
       name: staging
-      url: ${{ vars.STAGING_URL }}
+      url: ${{ steps.smoke.outputs.url }}
     steps:
-      - name: Deploy exact revision over SSH
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v7
+        with:
+          name: surplus
+          path: dist
+      - name: Deploy the checked release over SSH
         env:
           SSH_PRIVATE_KEY: ${{ secrets.STAGING_SSH_KEY }}
-          STAGING_HOST: ${{ secrets.STAGING_HOST }}
-          STAGING_USER: ${{ secrets.STAGING_USER }}
-          STAGING_APP_DIR: ${{ vars.STAGING_APP_DIR }}
-          GIT_SHA: ${{ github.sha }}
+          STAGING_HOST: ${{ vars.STAGING_HOST }}
+          STAGING_USER: ${{ vars.STAGING_USER }}
+          STAGING_KNOWN_HOSTS: ${{ vars.STAGING_KNOWN_HOSTS }}
         run: |
-          mkdir -p ~/.ssh
-          printf "%s\n" "$SSH_PRIVATE_KEY" > ~/.ssh/deploy_key
-          chmod 600 ~/.ssh/deploy_key
-          ssh-keyscan -H "$STAGING_HOST" >> ~/.ssh/known_hosts
-
-          ssh -i ~/.ssh/deploy_key "${STAGING_USER}@${STAGING_HOST}" bash -s <<EOF
-            set -euo pipefail
-            cd "${STAGING_APP_DIR}"
-            git fetch origin integration
-            git checkout --detach "${GIT_SHA}"
-            export APP_REVISION="${GIT_SHA}"
-            docker compose -f compose.staging.yaml up -d --build --remove-orphans
-            docker compose -f compose.staging.yaml ps
-          EOF
-
-  external-smoke:
-    needs: deploy
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout repo
-        uses: actions/checkout@v4
-
-      - name: Wait for staging to stabilize
-        run: sleep 10
-
-      - name: Run external HTTPS, DB & rate-limit smoke check
+          umask 077
+          ssh_dir=$(mktemp -d)
+          trap 'rm -rf "$ssh_dir"' EXIT
+          printf '%s\n' "$SSH_PRIVATE_KEY" > "$ssh_dir/key"
+          printf '%s\n' "$STAGING_KNOWN_HOSTS" > "$ssh_dir/known_hosts"
+          cd dist
+          sha256sum --check surplus.tar.gz.sha256
+          read -r checksum _ < surplus.tar.gz.sha256
+          ssh -F /dev/null -i "$ssh_dir/key" -o BatchMode=yes -o IdentitiesOnly=yes \
+            -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$ssh_dir/known_hosts" -o ConnectTimeout=15 \
+            "$STAGING_USER@$STAGING_HOST" "deploy $GITHUB_SHA $checksum" < surplus.tar.gz
+      - name: Verify the public deployment
+        id: smoke
+        env:
+          STAGING_URL: ${{ vars.STAGING_URL }}
         run: |
-          chmod +x scripts/smoke scripts/smoke-staging.sh
-          ./scripts/smoke-staging.sh "${{ vars.STAGING_URL }}" "${{ github.sha }}"
+          ./scripts/smoke-staging.sh "$STAGING_URL" "$GITHUB_SHA"
+          printf 'url=%s\n' "$STAGING_URL" >> "$GITHUB_OUTPUT"

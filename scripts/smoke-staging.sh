@@ -26,13 +26,20 @@ GOT_429=0
 for i in $(seq 1 10); do
   CODE="$(curl -sS -o /dev/null -w "%{http_code}" -X POST \
     -H "Content-Type: application/json" \
-    -d '{"email":"ratelimit@example.com","password":"invalid"}' \
+    -d '{"email":"ratelimit@example.com","password":"synthetic-invalid-password"}' \
     "${STAGING_URL%/}/api/sessions")"
   echo "Attempt $i -> HTTP $CODE"
-  if [ "$CODE" = "429" ]; then
-    GOT_429=1
-    break
-  fi
+  case "$CODE" in
+    401) ;;
+    429)
+      GOT_429=1
+      break
+      ;;
+    *)
+      echo "ERROR: Expected HTTP 401 or 429 from sign-in." >&2
+      exit 1
+      ;;
+  esac
 done
 
 if [ "$GOT_429" -ne 1 ]; then

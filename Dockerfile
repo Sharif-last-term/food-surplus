@@ -1,25 +1,14 @@
-FROM node:20-alpine AS web-builder
-WORKDIR /src/web
-
-COPY web/package.json web/package-lock.json ./
-RUN npm ci
-
-COPY web/ ./
-RUN npm run build
-
-FROM python:3.12-slim AS runtime
-COPY --from=ghcr.io/astral-sh/uv:0.5 /uv /usr/local/bin/uv
+FROM python:3.13-slim
+COPY --from=ghcr.io/astral-sh/uv:0.14.0 /uv /usr/local/bin/uv
 
 WORKDIR /app/api
 COPY api/pyproject.toml api/uv.lock ./
-RUN uv sync --locked --no-dev
+RUN uv sync --locked --no-dev --no-install-project --no-managed-python
 
 COPY api/app ./app
 COPY api/migrations ./migrations
-COPY --from=web-builder /src/web/out /app/web/out
+COPY web/out /app/web/out
+RUN chmod -R a+rX app migrations /app/web/out
 
-ARG APP_REVISION=unknown
-ENV APP_REVISION=${APP_REVISION}
-
-EXPOSE 8000
-CMD ["sh", "-c", ".venv/bin/python -m app.database && exec .venv/bin/python -m uvicorn app.main:app --host 0.0.0.0 --port 8000"]
+USER 10001:10001
+CMD ["sh", "-ec", ".venv/bin/python -m app.database && exec .venv/bin/python -m uvicorn app.main:app --host 0.0.0.0 --port 8000 --forwarded-allow-ips '*'"]

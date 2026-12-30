@@ -1,0 +1,63 @@
+#!/usr/bin/env bash
+set -euo pipefail
+umask 077
+
+revision=${1:-}
+checksum=${2:-}
+if [[ ! $revision =~ ^[0-9a-f]{40}$ || ! $checksum =~ ^[0-9a-f]{64}$ ]]; then
+    echo 'Pass the release revision and SHA-256 checksum, with the archive on stdin.' >&2
+    exit 1
+fi
+
+cd /opt/food-surplus-staging
+exec 9>.deploy.lock
+flock -w 300 9
+incoming=$(mktemp -d releases/.incoming.XXXXXXXX)
+trap 'rm -rf -- "$incoming"' EXIT
+
+# Bound the upload and extract only regular files from the CI release.
+timeout 60 head -c 20971521 > "$incoming/surplus.tar.gz"
+test "$(stat -c %s "$incoming/surplus.tar.gz")" -le 20971520
+printf '%s  %s\n' "$checksum" "$incoming/surplus.tar.gz" | sha256sum --check
+mkdir "$incoming/content"
+python3 - "$incoming" <<'PY'
+import sys
+import tarfile
+from pathlib import Path
+
+incoming = Path(sys.argv[1])
+with tarfile.open(incoming / "surplus.tar.gz", "r:gz") as archive:
+    members = archive.getmembers()
+    if any(not (entry.isfile() or entry.isdir()) for entry in members):
+        sys.exit("The release may only contain regular files and directories.")
+    if sum(entry.size for entry in members) > 100 * 1024 * 1024:
+        sys.exit("The extracted release exceeds 100 MiB.")
+    archive.extractall(incoming / "content", members=members, filter="data")
+PY
+test -f "$incoming/content/web/out/index.html"
+release=$revision-$checksum
+if [[ ! -d releases/$release ]]; then
+    mv "$incoming/content" "releases/$release"
+fi
+
+compose() {
+    local release=$1
+    shift
+    APP_RELEASE=$release APP_REVISION=${release%%-*} docker compose -f compose.staging.yaml "$@"
+}
+
+previous=$(cat current-release 2>/dev/null || true)
+compose "$release" build app
+if compose "$release" up -d --no-build --wait --wait-timeout 120; then
+    printf '%s\n' "$release" > "$incoming/current-release"
+    mv "$incoming/current-release" current-release
+    printf 'Staging is running %s (%s)\n' "$revision" "$checksum"
+    exit 0
+fi
+
+compose "$release" logs --tail=80 app proxy >&2 || true
+if [[ -n $previous && $previous != "$release" ]]; then
+    echo "Restoring $previous." >&2
+    compose "$previous" up -d --no-build --wait --wait-timeout 120
+fi
+exit 1
